@@ -1,0 +1,336 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lubo builds AI products</title>
+<meta name="description" content="Free Claude skills, prompts and a game toolkit from someone building a strategy game with AI.">
+<meta property="og:title" content="Lubo builds AI products">
+<meta property="og:description" content="Free Claude skills, prompts and a game toolkit.">
+<meta property="og:image" content="https://lubobuilds.github.io/img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#08090b">
+<link rel="icon" href="img/lubo.jpg">
+<style>
+:root{--bg:#08090b;--ink:#f1f0ec;--dim:#9b9ca3;--line:#24262c;--act:#ffd23f;--wrap:1040px}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 "Segoe UI Variable Text","Segoe UI",-apple-system,"Helvetica Neue",sans-serif;-webkit-font-smoothing:antialiased}
+.w{max-width:var(--wrap);margin:0 auto;padding:0 24px}
+a{color:inherit}h1,h2,h3,p,ul{margin:0;padding:0}
+header.w{display:flex;align-items:center;gap:14px;padding-top:28px}
+header img{width:44px;height:44px;border-radius:50%}header b{font-weight:600}header a.x{margin-left:auto;min-height:44px;display:flex;align-items:center}
+.hero{position:relative;overflow:hidden;padding:88px 0 150px}
+.hero:before{content:"";position:absolute;left:50%;bottom:-1690px;width:2600px;height:1800px;margin-left:-900px;border-radius:50%;background:var(--bg);box-shadow:0 -2px 1px #fff8,0 -10px 60px #ffffff38,0 -30px 160px #ffffff1a}
+h1{position:relative;font-size:clamp(40px,7vw,76px);line-height:1.04;letter-spacing:-.035em;font-weight:500;max-width:13ch;text-wrap:balance}
+.lead{position:relative;color:var(--dim);font-size:20px;line-height:1.5;max-width:44ch;margin:24px 0 32px}
+.act{position:relative;display:flex;flex-wrap:wrap;gap:12px}
+.b,button{font:500 16px/1 inherit;font-family:inherit;min-height:46px;padding:0 20px;border-radius:8px;border:1px solid var(--act);background:var(--act);color:#14120a;cursor:pointer;display:inline-flex;align-items:center;text-decoration:none}
+.q{background:transparent;color:var(--ink);border-color:#4a4d56}
+.b:hover,button:hover{filter:brightness(1.12)}:focus-visible{outline:2px solid var(--act);outline-offset:3px}
+section{padding:72px 0;border-top:1px solid var(--line)}
+h2{font-size:clamp(28px,4vw,42px);line-height:1.12;letter-spacing:-.025em;font-weight:500;max-width:20ch}
+section>.w>p{color:var(--dim);max-width:60ch;margin-top:14px}
+h3{font-size:19px;font-weight:600;margin:40px 0 8px}
+.game{display:grid;grid-template-columns:minmax(0,380px) 1fr;gap:56px;align-items:center}
+.game video{width:100%;aspect-ratio:4/5;border-radius:10px;background:#111;display:block}
+.game p{color:var(--dim);margin:16px 0 28px;max-width:46ch}
+.skills{list-style:none;border-top:1px solid var(--line)}.skills li{border-bottom:1px solid var(--line)}
+summary{display:grid;grid-template-columns:270px 1fr 20px;gap:20px;padding:17px 0;cursor:pointer;list-style:none;align-items:baseline}
+summary::-webkit-details-marker{display:none}summary:after{content:"+";color:var(--dim);font-size:20px;line-height:1;text-align:right}details[open] summary:after{content:"\2212"}
+summary:hover .nm{color:var(--act)}.nm{font:500 15px/1.5 Consolas,ui-monospace,Menlo,monospace}.ds{color:var(--dim)}
+.body{padding:6px 0 28px}.cmd{display:block;margin-top:16px;color:var(--dim);font:13px/1.6 Consolas,ui-monospace,monospace;overflow-wrap:anywhere}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;margin:14px 0 0;padding:20px;max-height:420px;overflow:auto;background:#101216;border-radius:10px;font:14px/1.6 Consolas,ui-monospace,monospace;color:#cfd0d4}
+.prompts{display:grid;grid-template-columns:1fr 1fr;gap:44px 56px;margin-top:12px}.prompts h3{margin-top:28px}.prompts p{white-space:pre-line;color:var(--dim);margin:0 0 18px}
+footer{border-top:1px solid var(--line);padding:36px 0 56px;color:var(--dim);font-size:15px}
+.free{list-style:none;border-top:1px solid var(--line)}.free li{display:grid;grid-template-columns:270px 150px 1fr;gap:20px;padding:13px 0;border-bottom:1px solid var(--line);align-items:baseline}.free a{text-underline-offset:4px;text-decoration-color:#5a5d66}.free a:hover{color:var(--act)}.by{font-size:15px}
+.dl{margin-top:32px}
+@media(max-width:760px){.hero{padding:56px 0 120px}.game{grid-template-columns:1fr;gap:32px}.prompts{grid-template-columns:1fr;gap:12px}summary{grid-template-columns:1fr 20px;gap:2px 12px}.ds{grid-column:1;grid-row:2}.free li{grid-template-columns:1fr auto;gap:2px 12px}.free .ds{grid-column:1/3}section{padding:56px 0}.act .b,.act button{flex:1 1 100%;justify-content:center}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="w"><img src="img/lubo.jpg" alt="Lubo" width="44" height="44"><b>Lubo</b><a class="x" href="https://x.com/Lubobuilds">@Lubobuilds on X</a></header>
+<main>
+<div class="hero"><div class="w"><h1>I build AI products and share the parts that work</h1>
+<p class="lead">Skills, prompts and scripts from making a strategy game with Claude. Free to use in your own projects.</p>
+<div class="act"><a class="b" href="#skills">Get the skills</a><a class="b q" href="#game">See the game</a></div></div></div>
+<section id="skills"><div class="w"><h2>Nine skills for Claude</h2><p>A skill is a text file that teaches Claude how to do one job your way. Open one, copy it, save it as SKILL.md in your skills folder.</p><h3>Make the game</h3><ul class="skills"><li><details><summary><span class="nm">browser-game-architecture</span><span class="ds">Start a browser game that opens with a double click and never loses a save.</span></summary><div class="body"><div class="act"><button data-copy="s-browser-game-architecture">Copy skill</button><button class="q" data-copy="c-browser-game-architecture">Copy install command</button></div><code class="cmd" id="c-browser-game-architecture">curl -fsSL --create-dirs -o ~/.claude/skills/browser-game-architecture/SKILL.md https://lubobuilds.github.io/skills/browser-game-architecture.md</code><pre id="s-browser-game-architecture" tabindex="0">---
+name: browser-game-architecture
+description: How to structure a small browser game with no build step, so it opens by double click, saves safely and can be tested by bots. Use when starting a game or adding a mechanic to one.
+---
+
+# Browser game architecture
+
+## Files
+- `index.html` holds the markup, the CSS and the game code. No bundler.
+- Large data (maps, names, translations) goes in separate plain `.js` files.
+- `release.txt` lists the files that ship. Everything else in the folder is a work file.
+
+The game must open by double click and must also run from a zip on itch.io.
+
+## State and turns
+- Keep the whole match in one object, `G`, that survives `JSON.stringify`. Anything outside it is lost on reload.
+- One turn is one function, `step()`: apply decisions, update numbers, create events, check for an ending, render.
+- Buttons call `() =&gt; step()`, never `step` directly. That way a later wrapper still runs.
+
+## Adding a mechanic without breaking old ones
+```js
+{ const step0 = step; step = function () { const r = step0(); myMechanic(); return r } }
+```
+Checklist:
+1. New state lives in `G`, with defaults for old saves.
+2. New text goes through the translation table as whole phrases, not glued pieces.
+3. The test bot knows how to play the mechanic.
+4. Every game mode is run again.
+
+## Saves
+- One storage key per mode.
+- Save on `visibilitychange`, on `pagehide` and before a new game.
+- On load, fill in missing fields. A save from the last version must still open.
+
+## Phones
+- Check 360 px and 393 px widths.
+- Popups scroll inside themselves, not the page.
+- Leave room for longer translations. Spanish often needs about a third more space.
+</pre></div></details></li><li><details><summary><span class="nm">game-balance-bots</span><span class="ds">Let bots play hundreds of matches and tell you what is too easy.</span></summary><div class="body"><div class="act"><button data-copy="s-game-balance-bots">Copy skill</button><button class="q" data-copy="c-game-balance-bots">Copy install command</button></div><code class="cmd" id="c-game-balance-bots">curl -fsSL --create-dirs -o ~/.claude/skills/game-balance-bots/SKILL.md https://lubobuilds.github.io/skills/game-balance-bots.md</code><pre id="s-game-balance-bots" tabindex="0">---
+name: game-balance-bots
+description: Test the balance of a browser game by letting bots play many full matches, then read the results. Use after any change to rules or numbers, and before a release.
+---
+
+# Balance testing with bots
+
+## Setup
+1. Make a test copy with a hook, so the bot can reach the game&#x27;s inner functions. The released game never has it.
+   `python make_test_copy.py &lt;game_dir&gt; &lt;test_dir&gt; --after &#x27;&lt;regex of the start line&gt;&#x27; --offset 2`
+2. Write the bot as one JS function: `(function(cfg){ ... return out })`.
+
+## What the bot needs
+- Three strategies at least: `smart` (takes the advised option), `passive` (always the first option), `random`.
+- It returns `cfg`, `end` (`{t: ending, m: turn}` or null), `errs`, `log` (key numbers for each turn) and `res` (`{score, won}`).
+- It reports the first `NaN` it meets as `nanAt`.
+
+## Run
+```
+python run_battery.py --game &lt;test_dir&gt;/index.html --bot bot.js --configs configs.json --out res.json --workers 3
+python analyze_battery.py res.json --metric approval
+```
+Configs are a list of objects. `grp` is the game mode, `strat` is the strategy. Cover every mode.
+
+## Reading the result
+These are starting targets for a strategy game. Adjust them to yours.
+
+| What | Target | If it misses |
+|---|---|---|
+| JS errors, NaN | 0 | fix before anything else |
+| Smart wins | 70 to 90% | under 60% is too hard, over 95% is dull |
+| Passive wins | 10 to 35% | over 50% means decisions do not matter |
+| Decisions per turn | 2 to 3 | over 4 is tiring |
+| Swing of the main number | 15 to 30 points | under 8 means nothing happens |
+
+## Report
+A table of mode by strategy with wins, endings and errors. Then three to five findings: what is unfair, dull or broken, and the change you suggest. Run everything again after the change.
+</pre></div></details></li><li><details><summary><span class="nm">browser-game-qa</span><span class="ds">Seven checks a real player would thank you for.</span></summary><div class="body"><div class="act"><button data-copy="s-browser-game-qa">Copy skill</button><button class="q" data-copy="c-browser-game-qa">Copy install command</button></div><code class="cmd" id="c-browser-game-qa">curl -fsSL --create-dirs -o ~/.claude/skills/browser-game-qa/SKILL.md https://lubobuilds.github.io/skills/browser-game-qa.md</code><pre id="s-browser-game-qa" tabindex="0">---
+name: browser-game-qa
+description: Final check of a browser game the way a real player meets it. Covers every mode, rare endings, phone layout, languages, saves and speed. Use before each release.
+---
+
+# QA before release
+
+Bots find crashes. This pass finds what a person would complain about.
+
+1. **Every mode, by clicks.** Start from the menu and play at least 24 turns with real clicks. Watch for dead buttons and popups that will not close.
+2. **Rare endings.** Set the state by hand through the test hook: win, loss, bankruptcy, the end of a scenario. Each one shows the right screen and the next game starts clean.
+3. **First visit.** Clear storage and open the game in a small window, about 770 by 400. Can a stranger start playing with one click? Is the best looking thing visible at once?
+4. **Layout.** Run `qa_overflow.py` on widths 360 and 393 in every language. Then look at the screenshots yourself, because the script cannot see one window covering another.
+5. **Language.** Open the game in a browser set to another language. It should start in the language you chose as default, with no leftovers in hints, placeholders or labels.
+6. **Saves.** Start two modes, reload, continue each one. Open a save from the last version.
+7. **Speed.** Play a long match. A turn stays under 50 ms and storage stays under 1 MB.
+
+Report a table of check and result, then what was fixed. After a fix, repeat the checks it touches.
+</pre></div></details></li><li><details><summary><span class="nm">first-screen-fix</span><span class="ds">Find out why people open your project and leave.</span></summary><div class="body"><div class="act"><button data-copy="s-first-screen-fix">Copy skill</button><button class="q" data-copy="c-first-screen-fix">Copy install command</button></div><code class="cmd" id="c-first-screen-fix">curl -fsSL --create-dirs -o ~/.claude/skills/first-screen-fix/SKILL.md https://lubobuilds.github.io/skills/first-screen-fix.md</code><pre id="s-first-screen-fix" tabindex="0">---
+name: first-screen-fix
+description: Repair the first ten seconds of a game or web app. Finds what hides the best part, cuts the steps before the first action and compares before and after. Use when people open the project and leave.
+---
+
+# Fix the first screen
+
+I wrote this after a portal turned my game down within minutes of getting it.
+
+## Look
+1. Open the project in three sizes: a small window (about 770 by 400), a desktop, a phone.
+2. Take a screenshot of each before touching anything.
+3. For each one write down: what do I notice first, what should I notice first, how many clicks until something happens?
+
+## Fix, in this order
+1. **Show the best thing.** The map, the character, the result. If it sits below a table or a form, move it up.
+2. **One main button.** Everything else becomes a quieter second choice.
+3. **One click to start.** Pick sensible defaults. Move modes, sound and options behind one settings button.
+4. **Match the cover.** The colors people saw on the thumbnail should be the colors inside.
+5. **Cut the text.** One line that says who you are and what a turn does.
+
+## Prove it
+- Take the same three screenshots again and put them side by side with the old ones.
+- Check that nothing got lost: every old option can still be reached.
+- Hand it to someone who has never seen it. Say nothing. Write down where they stop.
+</pre></div></details></li><li><details><summary><span class="nm">browser-game-release</span><span class="ds">Offline version, zip, page texts and which site to try first.</span></summary><div class="body"><div class="act"><button data-copy="s-browser-game-release">Copy skill</button><button class="q" data-copy="c-browser-game-release">Copy install command</button></div><code class="cmd" id="c-browser-game-release">curl -fsSL --create-dirs -o ~/.claude/skills/browser-game-release/SKILL.md https://lubobuilds.github.io/skills/browser-game-release.md</code><pre id="s-browser-game-release" tabindex="0">---
+name: browser-game-release
+description: Ship a browser game to itch.io, Game Jolt and web portals. Covers the offline version, the zip, page texts, images and the order of submission. Use when the game has passed QA.
+---
+
+# Releasing a browser game
+
+## Build
+1. `python make_pwa.py &lt;game_dir&gt; --name &quot;Full Name&quot; --short &quot;Short&quot; --icon icon.png` makes it work offline and install on a phone. Run it again after every change, because the cache version is a hash of the files.
+2. `python check_pwa.py &lt;game_dir&gt;` turns the network off and reloads the game.
+3. Zip the release files with `index.html` at the root of the archive.
+
+## Page
+- One line that says what the player does, not what the game &quot;is about&quot;.
+- Five or six fresh screenshots from this version. Old ones make people leave.
+- Say which parts were made with AI. Many sites ask, and players do too.
+- Count things before you write them. &quot;57 countries&quot; must mean 57 you can play.
+
+## Order that worked for me
+1. itch.io and Game Jolt first. You can update them at any time.
+2. Ask a few people to play to the end. Fix what confused them.
+3. Then submit to curated portals. They judge the first screen, and some do not accept a second try.
+
+## Before you submit to a portal
+- Read its current rules that same day. They change.
+- Open the game in a small window, the way the portal shows it.
+- No outside ads and no links that break its rules.
+
+## After
+Write a short changelog, answer every comment and note what each portal said.
+</pre></div></details></li></ul><h3>Show it to people</h3><ul class="skills"><li><details><summary><span class="nm">trailer-from-code</span><span class="ds">Your game plays itself while a script films it.</span></summary><div class="body"><div class="act"><button data-copy="s-trailer-from-code">Copy skill</button><button class="q" data-copy="c-trailer-from-code">Copy install command</button></div><code class="cmd" id="c-trailer-from-code">curl -fsSL --create-dirs -o ~/.claude/skills/trailer-from-code/SKILL.md https://lubobuilds.github.io/skills/trailer-from-code.md</code><pre id="s-trailer-from-code" tabindex="0">---
+name: trailer-from-code
+description: Build a game trailer from code. The game runs in a headless browser, a script takes the frames, then adds captions, camera moves and original sound. Use for trailers, vertical clips and store screenshots.
+---
+
+# A trailer from code
+
+Do not record the screen by hand. Write a list of shots, and let a script set the state of the game and take each frame.
+
+## Shot list
+For each shot: the state to set, the caption, the seconds it stays.
+Take still frames at an exact size, then add zooms and captions in Python with Pillow, and pipe the frames to `ffmpeg`.
+
+## What works
+- Open on the strongest moment. No logo, no title card.
+- Captions of 3 to 6 words, readable with the sound off.
+- Change the shot every 1.5 to 3.5 seconds. 20 to 30 seconds in total.
+- Give it a story: a promise, a choice, a cost, an ending.
+- Use real numbers from a real match. If a shot is generated by AI, say so on screen.
+- Finish with the name and where to play.
+
+## Sizes
+- X feed: 1080 by 1350
+- TikTok, Shorts, Reels: 1080 by 1920
+- YouTube and store pages: 1920 by 1080
+
+## Sound
+Write the music in code with numpy: a kick, a bass line, a few chords, a riser before each big cut. Put a short sound on every click and number change. Aim for about -14 LUFS, with peaks under -1 dB.
+
+## Before you publish
+Make a contact sheet of about 20 frames and look at every one. Check for cut text, popups in the way and anything you did not mean to show.
+</pre></div></details></li><li><details><summary><span class="nm">frame-by-frame-check</span><span class="ds">Catch the broken frame before your followers do.</span></summary><div class="body"><div class="act"><button data-copy="s-frame-by-frame-check">Copy skill</button><button class="q" data-copy="c-frame-by-frame-check">Copy install command</button></div><code class="cmd" id="c-frame-by-frame-check">curl -fsSL --create-dirs -o ~/.claude/skills/frame-by-frame-check/SKILL.md https://lubobuilds.github.io/skills/frame-by-frame-check.md</code><pre id="s-frame-by-frame-check" tabindex="0">---
+name: frame-by-frame-check
+description: Review a rendered video before posting by turning it into a sheet of frames, then checking picture, text and sound. Use after every render, whether the video came from code, an editor or a generator.
+---
+
+# Check the video before you post it
+
+A render that finished without errors can still look broken.
+
+## Make the sheet
+Take about 20 frames, evenly spaced, and tile them into one image:
+```
+ffmpeg -i in.mp4 -vf &quot;fps=20/DURATION,scale=290:-2,tile=7x3&quot; -frames:v 1 sheet.jpg
+```
+Replace DURATION with the length in seconds.
+
+## Look at every frame
+- Is any word cut off, covered or too small to read on a phone?
+- Is there a popup, cursor or menu you did not mean to show?
+- Do hands, faces and object shapes stay the same from shot to shot?
+- Does the first frame already show something worth stopping for?
+- Is every number on screen true?
+
+## Listen
+```
+ffmpeg -i in.mp4 -af ebur128=peak=true -f null -
+```
+Aim for about -14 LUFS, peaks under -1 dB. Then play it once with your own ears. A meter cannot tell you the music is annoying.
+
+## Fix and repeat
+List the problems by time code, fix them, render again, make a new sheet. Stop when a full pass finds nothing.
+</pre></div></details></li><li><details><summary><span class="nm">check-before-you-post</span><span class="ds">Every number gets a source or gets cut.</span></summary><div class="body"><div class="act"><button data-copy="s-check-before-you-post">Copy skill</button><button class="q" data-copy="c-check-before-you-post">Copy install command</button></div><code class="cmd" id="c-check-before-you-post">curl -fsSL --create-dirs -o ~/.claude/skills/check-before-you-post/SKILL.md https://lubobuilds.github.io/skills/check-before-you-post.md</code><pre id="s-check-before-you-post" tabindex="0">---
+name: check-before-you-post
+description: Check the facts in a post, caption or store page before it goes out. Splits the text into claims, finds the source for each and flags what cannot be proved. Use before publishing anything with a number, a quote or a name in it.
+---
+
+# Check before you post
+
+1. **Split the text into claims.** Every number, date, name, quote and &quot;first&quot; or &quot;only&quot; is one claim.
+2. **Find the first source for each.** The company page, the paper, the full video. A post about a post does not count.
+3. **Mark each one:**
+   - proved: keep it and save the link
+   - close: rewrite it to match the source
+   - not found: cut it
+4. **Check your own numbers too.** Count them in the product. I once wrote 176 countries on a game page. The map shows 176, but you can play 57.
+5. **Check quotes in context.** Watch the minute before and after.
+6. **Say what is made by AI** when a reader could take it for real footage or a real person.
+
+Give back a table: claim, verdict, source, new wording. Then the clean text.
+</pre></div></details></li><li><details><summary><span class="nm">fair-model-duel</span><span class="ds">Compare two AI models without cheating by accident.</span></summary><div class="body"><div class="act"><button data-copy="s-fair-model-duel">Copy skill</button><button class="q" data-copy="c-fair-model-duel">Copy install command</button></div><code class="cmd" id="c-fair-model-duel">curl -fsSL --create-dirs -o ~/.claude/skills/fair-model-duel/SKILL.md https://lubobuilds.github.io/skills/fair-model-duel.md</code><pre id="s-fair-model-duel" tabindex="0">---
+name: fair-model-duel
+description: Compare two AI models on the same task without fooling yourself or your readers. Covers the prompt, the count of fixes, the labels and the write-up. Use before publishing any &quot;model A vs model B&quot; result.
+---
+
+# A fair duel between two models
+
+## Before
+- Write one prompt. Both models get the same text, the same files and the same tools.
+- Decide what you will judge before you see any output. Three things at most.
+- Decide how many follow-up fixes each side gets. Same number for both.
+
+## During
+Keep a small log for each side:
+- the exact model name and mode, as the app shows it
+- time taken
+- number of follow-up messages
+- what broke
+
+## After
+- Show both results the same way: same size, same length, same moment of the task.
+- Label each result with the tool that really made it. If a third tool drew the picture, that name goes on the label.
+- Judge with the labels hidden if you can. Ask someone else to pick.
+- One task is one example. Write &quot;on this task&quot;, not &quot;is better&quot;.
+
+## Do not publish if
+- one side got a better prompt or an extra try
+- you cannot name the model that made a clip
+- you changed the output by hand and do not say so
+</pre></div></details></li></ul>
+<div class="act dl"><a class="b" href="lubo-skills.zip" download>Download all skills</a></div></div></section>
+<section id="prompts"><div class="w"><h2>Prompts to paste today</h2><div class="prompts"><article><h3>Find what is boring in my game</h3><p id="p0">Play my game as a first-time player who has two minutes and no patience. Go turn by turn. After each turn write one line: what I decided, what changed, and whether I cared.
+
+Then list the three moments where I would have closed the tab. For each one, suggest the smallest change that fixes it. Do not add new features.</p><button class="q" data-copy="p0">Copy prompt</button></article><article><h3>Cut the steps before the fun</h3><p id="p1">List every click, form and screen between opening my project and the first interesting thing that happens.
+
+For each step say: keep, merge or delete, and why. Then build the version with the fewest steps. Every option I had before must still be reachable from one settings button.</p><button class="q" data-copy="p1">Copy prompt</button></article><article><h3>Review it like you will be blamed</h3><p id="p2">Review the change you just made as if someone else wrote it and you will be blamed for the bugs.
+
+Run it. Try the empty case, the huge case, a phone screen and a reload in the middle. Show me what you ran and what came out. If you did not test something, say so in plain words.</p><button class="q" data-copy="p2">Copy prompt</button></article><article><h3>Explain it so I can decide</h3><p id="p3">I am not an engineer. Explain the two best ways to do this in five sentences each: what I get, what it costs, what can go wrong.
+
+Then pick one and tell me why. No jargon. If you are guessing, say that you are guessing.</p><button class="q" data-copy="p3">Copy prompt</button></article></div></div></section>
+<section id="free"><div class="w"><h2>Free skills by other people</h2><p>I did not write these. They are open to everyone, and each name leads to the author.</p><h3>Build</h3><ul class="free"><li><a class="nm" href="https://github.com/anthropics/skills/tree/main/skills/webapp-testing">webapp-testing</a><span class="by">Anthropic</span><span class="ds">Claude opens your web app in a real browser and tests it.</span></li><li><a class="nm" href="https://github.com/anthropics/skills/tree/main/skills/frontend-design">frontend-design</a><span class="by">Anthropic</span><span class="ds">Pages that look designed, not generated.</span></li><li><a class="nm" href="https://github.com/anthropics/skills/tree/main/skills/skill-creator">skill-creator</a><span class="by">Anthropic</span><span class="ds">Helps you write a skill of your own.</span></li><li><a class="nm" href="https://github.com/obra/superpowers/tree/main/skills/systematic-debugging">systematic-debugging</a><span class="by">Jesse Vincent</span><span class="ds">Finds the cause of a bug before touching the code.</span></li><li><a class="nm" href="https://github.com/mattpocock/skills/tree/main/skills/productivity/grill-me">grill-me</a><span class="by">Matt Pocock</span><span class="ds">Questions your plan until the weak spots show.</span></li><li><a class="nm" href="https://github.com/emilkowalski/skills/tree/main/skills/improve-animations">improve-animations</a><span class="by">Emil Kowalski</span><span class="ds">Reviews motion in an interface and tightens it.</span></li></ul><h3>Video, art and games</h3><ul class="free"><li><a class="nm" href="https://github.com/heygen-com/hyperframes">hyperframes</a><span class="by">HeyGen</span><span class="ds">Write HTML, get a rendered video.</span></li><li><a class="nm" href="https://github.com/browser-use/video-use">video-use</a><span class="by">Browser Use</span><span class="ds">Edit footage by talking to a coding agent.</span></li><li><a class="nm" href="https://github.com/arjun988/blender-skills">blender-skills</a><span class="by">arjun988</span><span class="ds">94 skills for models, materials and animation in Blender.</span></li><li><a class="nm" href="https://github.com/aldegad/sprite-gen">sprite-gen</a><span class="by">aldegad</span><span class="ds">2D sprites and animation sheets for games.</span></li></ul></div></section>
+<section id="toolkit"><div class="w"><h2>A toolkit for browser games</h2><p>Six Python scripts. They run bots through your game, sum up who won, catch text that falls off a phone screen and make the game work with no internet. The balance, QA and release skills use them.</p><div class="act dl"><a class="b" href="game-toolkit.zip" download>Download the toolkit</a><a class="b q" href="toolkit/README.md">Read the notes</a></div></div></section>
+<section id="game"><div class="w game"><video controls preload="none" playsinline poster="img/trailer.jpg" src="img/trailer.mp4"></video><div><h2>The game behind all this</h2><p>Geopolitical Empire makes you president of one of 57 countries. Each turn is a month of taxes, laws, deals and crises, and then come the elections. Claude writes the code, I direct the design.</p><a class="b" href="https://lubobuilds.itch.io/geopolitical-empire">Play free in your browser</a></div></div></section>
+</main>
+<footer><div class="w">My skills, prompts and scripts are MIT licensed. Skills by other people keep their own licenses. The cinematic shots in the trailer were made with AI. New things show up first on <a href="https://x.com/Lubobuilds">X</a>.</div></footer>
+<script>
+document.addEventListener('click',async e=>{const b=e.target.closest('[data-copy]');if(!b)return;const n=document.getElementById(b.dataset.copy),t=b.dataset.t||(b.dataset.t=b.textContent);
+try{await navigator.clipboard.writeText(n.textContent);b.textContent='Copied'}catch{const r=document.createRange();r.selectNodeContents(n);const s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent='Selected, press Ctrl+C'}
+setTimeout(()=>b.textContent=t,1800)})
+</script>
+</body>
+</html>

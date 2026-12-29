@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lubo builds AI products</title>
+<meta name="description" content="Free Claude skills, prompts and a game toolkit from someone building a strategy game with AI.">
+<meta property="og:title" content="Lubo builds AI products">
+<meta property="og:description" content="Free Claude skills, prompts and a game toolkit.">
+<meta property="og:image" content="https://lubobuilds.github.io/img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#08090b">
+<link rel="icon" href="img/lubo.jpg">
+<style>
+:root{--bg:#08090b;--ink:#f1f0ec;--dim:#9b9ca3;--line:#24262c;--act:#ffd23f;--wrap:1040px}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 "Segoe UI Variable Text","Segoe UI",-apple-system,"Helvetica Neue",sans-serif;-webkit-font-smoothing:antialiased}
+.w{max-width:var(--wrap);margin:0 auto;padding:0 24px}
+a{color:inherit}h1,h2,h3,p,ul{margin:0;padding:0}
+header.w{display:flex;align-items:center;gap:14px;padding-top:28px}
+header img{width:44px;height:44px;border-radius:50%}header b{font-weight:600}header a.x{margin-left:auto;min-height:44px;display:flex;align-items:center}
+.hero{position:relative;overflow:hidden;padding:88px 0 150px}
+.hero:before{content:"";position:absolute;left:50%;bottom:-1690px;width:2600px;height:1800px;margin-left:-900px;border-radius:50%;background:var(--bg);box-shadow:0 -2px 1px #fff8,0 -10px 60px #ffffff38,0 -30px 160px #ffffff1a}
+h1{position:relative;font-size:clamp(40px,7vw,76px);line-height:1.04;letter-spacing:-.035em;font-weight:500;max-width:13ch;text-wrap:balance}
+.lead{position:relative;color:var(--dim);font-size:20px;line-height:1.5;max-width:44ch;margin:24px 0 32px}
+.act{position:relative;display:flex;flex-wrap:wrap;gap:12px}
+.b,button{font:500 16px/1 inherit;font-family:inherit;min-height:46px;padding:0 20px;border-radius:8px;border:1px solid var(--act);background:var(--act);color:#14120a;cursor:pointer;display:inline-flex;align-items:center;text-decoration:none}
+.q{background:transparent;color:var(--ink);border-color:#4a4d56}
+.b:hover,button:hover{filter:brightness(1.12)}:focus-visible{outline:2px solid var(--act);outline-offset:3px}
+section{padding:72px 0;border-top:1px solid var(--line)}
+h2{font-size:clamp(28px,4vw,42px);line-height:1.12;letter-spacing:-.025em;font-weight:500;max-width:20ch}
+section>.w>p{color:var(--dim);max-width:60ch;margin-top:14px}
+h3{font-size:19px;font-weight:600;margin:40px 0 8px}
+.game{display:grid;grid-template-columns:minmax(0,380px) 1fr;gap:56px;align-items:center}
+.game video{width:100%;aspect-ratio:4/5;border-radius:10px;background:#111;display:block}
+.game p{color:var(--dim);margin:16px 0 28px;max-width:46ch}
+.skills{list-style:none;border-top:1px solid var(--line)}.skills li{border-bottom:1px solid var(--line)}
+summary{display:grid;grid-template-columns:270px 1fr 20px;gap:20px;padding:17px 0;cursor:pointer;list-style:none;align-items:baseline}
+summary::-webkit-details-marker{display:none}summary:after{content:"+";color:var(--dim);font-size:20px;line-height:1;text-align:right}details[open] summary:after{content:"\2212"}
+summary:hover .nm{color:var(--act)}.nm{font:500 15px/1.5 Consolas,ui-monospace,Menlo,monospace}.ds{color:var(--dim)}
+.body{padding:6px 0 28px}.cmd{display:block;margin-top:16px;color:var(--dim);font:13px/1.6 Consolas,ui-monospace,monospace;overflow-wrap:anywhere}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;margin:14px 0 0;padding:20px;max-height:420px;overflow:auto;background:#101216;border-radius:10px;font:14px/1.6 Consolas,ui-monospace,monospace;color:#cfd0d4}
+.prompts{display:grid;grid-template-columns:1fr 1fr;gap:44px 56px;margin-top:12px}.prompts h3{margin-top:28px}.prompts p{white-space:pre-line;color:var(--dim);margin:0 0 18px}
+footer{border-top:1px solid var(--line);padding:36px 0 56px;color:var(--dim);font-size:15px}
+.free{list-style:none;border-top:1px solid var(--line)}.free li{display:grid;grid-template-columns:270px 150px 1fr;gap:20px;padding:13px 0;border-bottom:1px solid var(--line);align-items:baseline}.free a{text-underline-offset:4px;text-decoration-color:#5a5d66}.free a:hover{color:var(--act)}.by{font-size:15px}
+.dl{margin-top:32px}
+@media(max-width:760px){.hero{padding:56px 0 120px}.game{grid-template-columns:1fr;gap:32px}.prompts{grid-template-columns:1fr;gap:12px}summary{grid-template-columns:1fr 20px;gap:2px 12px}.ds{grid-column:1;grid-row:2}.free li{grid-template-columns:1fr auto;gap:2px 12px}.free .ds{grid-column:1/3}section{padding:56px 0}.act .b,.act button{flex:1 1 100%;justify-content:center}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="w"><img src="img/lubo.jpg" alt="Lubo" width="44" height="44"><b>Lubo</b><a class="x" href="https://x.com/Lubobuilds">@Lubobuilds on X</a></header>
+<main>
+<div class="hero"><div class="w"><h1>I build AI products and share the parts that work</h1>
+<p class="lead">Skills, prompts and scripts from making a strategy game with Claude. Free to use in your own projects.</p>
+<div class="act"><a class="b" href="#skills">Get the skills</a><a class="b q" href="#game">See the game</a></div></div></div>
+<section id="skills"><div class="w"><h2>{{N}} skills for Claude</h2><p>A skill is a text file that teaches Claude how to do one job your way. Open one, copy it, save it as SKILL.md in your skills folder.</p>{{SKILLS}}
+<div class="act dl"><a class="b" href="lubo-skills.zip" download>Download all skills</a></div></div></section>
+<section id="prompts"><div class="w"><h2>Prompts to paste today</h2><div class="prompts">{{PROMPTS}}</div></div></section>
+<section id="free"><div class="w"><h2>Free skills by other people</h2><p>I did not write these. They are open to everyone, and each name leads to the author.</p>{{FREE}}</div></section>
+<section id="toolkit"><div class="w"><h2>A toolkit for browser games</h2><p>Six Python scripts. They run bots through your game, sum up who won, catch text that falls off a phone screen and make the game work with no internet. The balance, QA and release skills use them.</p><div class="act dl"><a class="b" href="game-toolkit.zip" download>Download the toolkit</a><a class="b q" href="toolkit/README.md">Read the notes</a></div></div></section>
+<section id="game"><div class="w game"><video controls preload="none" playsinline poster="img/trailer.jpg" src="img/trailer.mp4"></video><div><h2>The game behind all this</h2><p>Geopolitical Empire makes you president of one of 57 countries. Each turn is a month of taxes, laws, deals and crises, and then come the elections. Claude writes the code, I direct the design.</p><a class="b" href="https://lubobuilds.itch.io/geopolitical-empire">Play free in your browser</a></div></div></section>
+</main>
+<footer><div class="w">My skills, prompts and scripts are MIT licensed. Skills by other people keep their own licenses. The cinematic shots in the trailer were made with AI. New things show up first on <a href="https://x.com/Lubobuilds">X</a>.</div></footer>
+<script>
+document.addEventListener('click',async e=>{const b=e.target.closest('[data-copy]');if(!b)return;const n=document.getElementById(b.dataset.copy),t=b.dataset.t||(b.dataset.t=b.textContent);
+try{await navigator.clipboard.writeText(n.textContent);b.textContent='Copied'}catch{const r=document.createRange();r.selectNodeContents(n);const s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent='Selected, press Ctrl+C'}
+setTimeout(()=>b.textContent=t,1800)})
+</script>
+</body>
+</html>
