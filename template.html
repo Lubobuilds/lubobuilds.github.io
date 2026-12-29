@@ -12,7 +12,7 @@
 <meta name="theme-color" content="#08090b">
 <link rel="icon" href="img/lubo.jpg">
 <style>
-:root{--bg:#08090b;--ink:#f1f0ec;--dim:#9b9ca3;--line:#24262c;--act:#ffd23f;--cl:#ff7a33;--gp:#1fe08f;--wrap:1040px}
+:root{--bg:#08090b;--ink:#f1f0ec;--dim:#9b9ca3;--line:#24262c;--act:#ffd23f;--cl:#d97757;--gp:#ffffff;--wrap:1040px}
 *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:24px}
 body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 "Segoe UI Variable Text","Segoe UI",-apple-system,"Helvetica Neue",sans-serif;-webkit-font-smoothing:antialiased}
 .w{max-width:var(--wrap);margin:0 auto;padding:0 24px}
@@ -27,7 +27,7 @@ h1{position:relative;font-size:clamp(40px,7vw,76px);line-height:1.04;letter-spac
 .b,button{font:500 16px/1 inherit;font-family:inherit;min-height:46px;padding:0 20px;border-radius:8px;border:1px solid var(--act);background:var(--act);color:#14120a;cursor:pointer;display:inline-flex;align-items:center;text-decoration:none}
 .q{background:transparent;color:var(--ink);border-color:#4a4d56}
 .cl{background:var(--cl);border-color:var(--cl)}.gp{background:var(--gp);border-color:var(--gp)}.big{min-height:56px;padding:0 28px;font-size:18px;font-weight:600}#skills{--act:var(--cl)}#chatgpt{--act:var(--gp)}
-.b:hover,button:hover{filter:brightness(1.12)}:focus-visible{outline:2px solid var(--act);outline-offset:3px}
+.b:hover,button:hover{filter:brightness(1.12)}.gp:hover,#chatgpt .b:hover,#chatgpt button:not(.q):hover{filter:brightness(.86)}:focus-visible{outline:2px solid var(--act);outline-offset:3px}
 section{padding:72px 0;border-top:1px solid var(--line)}
 h2{font-size:clamp(28px,4vw,42px);line-height:1.12;letter-spacing:-.025em;font-weight:500;max-width:20ch}
 section>.w>p{color:var(--dim);max-width:60ch;margin-top:14px}
@@ -49,6 +49,7 @@ footer{border-top:1px solid var(--line);padding:36px 0 56px;color:var(--dim);fon
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 .art{display:block;width:100%;height:auto;border-radius:10px;margin:28px 0 36px}
 #chatgpt .skills{margin-top:28px}
+.where{margin-top:14px;font-size:15px}
 </style>
 </head>
 <body>
@@ -64,7 +65,7 @@ footer{border-top:1px solid var(--line);padding:36px 0 56px;color:var(--dim);fon
 <section id="prompts"><div class="w"><h2>Prompts to paste today</h2><img class="art" src="img/prompts.jpg" width="1600" height="800" loading="lazy" alt="A desk on the moon. Orange, green and yellow prompt cards fly out of a laptop toward the stars."><div class="prompts">{{PROMPTS}}</div></div></section>
 <section id="free"><div class="w"><h2>Free skills by other people</h2><p>I did not write these. They are open to everyone, and each name leads to the author.</p>{{FREE}}</div></section>
 <section id="toolkit"><div class="w"><h2>A toolkit for browser games</h2><p>Six Python scripts. They run bots through your game, sum up who won, catch text that falls off a phone screen and make the game work with no internet. The balance, QA and release skills use them.</p><div class="act dl"><a class="b" href="game-toolkit.zip" download>Download the toolkit</a><a class="b q" href="toolkit/README.md">Read the notes</a></div></div></section>
-<section id="game"><div class="w game"><video controls preload="none" playsinline poster="img/trailer.jpg" src="img/trailer.mp4"></video><div><h2>The game behind all this</h2><p>Geopolitical Empire makes you president of one of 57 countries. Each turn is a month of taxes, laws, deals and crises, and then come the elections. Claude writes the code, I direct the design.</p><a class="b" href="https://lubobuilds.itch.io/geopolitical-empire">Play free in your browser</a></div></div></section>
+<section id="game"><div class="w game"><video controls preload="none" playsinline poster="img/trailer.jpg" src="img/trailer.mp4"></video><div><h2>The game behind all this</h2><p>Geopolitical Empire makes you president of one of 57 countries. Each turn is a month of taxes, laws, deals and crises, and then come the elections. Claude writes the code, I direct the design.</p><div class="act"><a class="b" href="https://lubobuilds.itch.io/geopolitical-empire">Play on itch.io</a><a class="b" href="https://gamejolt.com/games/geopolitical-empire/1140773">Play on Game Jolt</a><a class="b q" href="https://www.indiedb.com/games/geopolitical-empire">News on IndieDB</a></div><p class="where">Free, no download.</p></div></div></section>
 </main>
 <footer><div class="w">My skills, prompts and scripts are MIT licensed. Skills by other people keep their own licenses. The cinematic shots in the trailer were made with AI. New things show up first on <a href="https://x.com/Lubobuilds">X</a>.</div></footer>
 <script>
