@@ -11,19 +11,22 @@ G='https://github.com/'
 FREE=[('Build',[('webapp-testing','Anthropic','anthropics/skills/tree/main/skills/webapp-testing','Claude opens your web app in a real browser and tests it.'),('frontend-design','Anthropic','anthropics/skills/tree/main/skills/frontend-design','Pages that look designed, not generated.'),('skill-creator','Anthropic','anthropics/skills/tree/main/skills/skill-creator','Helps you write a skill of your own.'),('systematic-debugging','Jesse Vincent','obra/superpowers/tree/main/skills/systematic-debugging','Finds the cause of a bug before touching the code.'),('grill-me','Matt Pocock','mattpocock/skills/tree/main/skills/productivity/grill-me','Questions your plan until the weak spots show.'),('improve-animations','Emil Kowalski','emilkowalski/skills/tree/main/skills/improve-animations','Reviews motion in an interface and tightens it.')]),
 ('Video, art and games',[('hyperframes','HeyGen','heygen-com/hyperframes','Write HTML, get a rendered video.'),('video-use','Browser Use','browser-use/video-use','Edit footage by talking to a coding agent.'),('blender-skills','arjun988','arjun988/blender-skills','94 skills for models, materials and animation in Blender.'),('sprite-gen','aldegad','aldegad/sprite-gen','2D sprites and animation sheets for games.')])]
 SITE='https://lubobuilds.github.io'
-rows='';n=0
-for t,L in ORDER:
-    rows+=f'<h3>{t}</h3><ul class="skills">'
+def group(L,folder,home,pre):
+    o='<ul class="skills">'
     for k in L:
-        n+=1; md=open(f'skills/{k}.md',encoding='utf-8').read(); assert k in SAY
-        cmd=f'curl -fsSL --create-dirs -o ~/.claude/skills/{k}/SKILL.md {SITE}/skills/{k}.md'
-        rows+=f'<li><details><summary><span class="nm">{k}</span><span class="ds">{E(SAY[k])}</span></summary><div class="body"><div class="act"><button data-copy="s-{k}">Copy skill</button><button class="q" data-copy="c-{k}">Copy install command</button></div><code class="cmd" id="c-{k}">{E(cmd)}</code><pre id="s-{k}" tabindex="0">{E(md)}</pre></div></details></li>'
-    rows+='</ul>'
+        md=open(f'{folder}/{k}.md',encoding='utf-8').read(); assert md.startswith(f'---\nname: {k}\n')
+        cmd=f'curl -fsSL --create-dirs -o ~/{home}/{k}/SKILL.md {SITE}/{folder}/{k}.md'
+        o+=f'<li><details><summary><span class="nm">{k}</span><span class="ds">{E(SAY[k])}</span></summary><div class="body"><div class="act"><button data-copy="s-{k}">Copy skill</button><button class="q" data-copy="c-{k}">Copy install command</button></div><code class="cmd" id="c-{k}">{E(cmd)}</code><pre id="s-{k}" tabindex="0">{E(md)}</pre></div></details></li>'
+    return o+'</ul>'
+rows=''.join(f'<h3>{t}</h3>'+group(L,'skills','.claude/skills','c') for t,L in ORDER); n=sum(len(L) for _,L in ORDER)
+GPT=['image-brief','video-shot-prompt','second-opinion','plan-one-week']
+SAY.update({'image-brief':'From a rough idea to a clear image request.','video-shot-prompt':'Three clean shots from one video prompt.','second-opinion':'An honest review of what another AI gave you.','plan-one-week':'A messy list becomes one week with a result.'})
+gpt=group(GPT,'gpt-skills','.agents/skills','g')
 pr=''.join(f'<article><h3>{E(t)}</h3><p id="p{i}">{E(x)}</p><button class="q" data-copy="p{i}">Copy prompt</button></article>' for i,(t,x) in enumerate(PROMPTS))
 free=''.join(f'<h3>{t}</h3><ul class="free">'+''.join(f'<li><a class="nm" href="{G}{u}">{k}</a><span class="by">{E(a)}</span><span class="ds">{E(d)}</span></li>' for k,a,u,d in L)+'</ul>' for t,L in FREE)
 def z(name,files,fix=lambda p:p):
     with zipfile.ZipFile(name,'w',zipfile.ZIP_DEFLATED) as f:
         for p in files: f.write(p,fix(p.replace('\\','/')))
-z('lubo-skills.zip',sorted(glob.glob('skills/*.md'))+['LICENSE'],lambda p:re.sub(r'^skills/(.+)\.md$',r'\1/SKILL.md',p)); z('game-toolkit.zip',sorted(glob.glob('toolkit/*'))+['LICENSE'])
-page=open('template.html',encoding='utf-8').read().replace('{{SKILLS}}',rows).replace('{{PROMPTS}}',pr).replace('{{FREE}}',free).replace('{{N}}',{9:'Nine'}[n]); assert '{{' not in page
+z('lubo-skills.zip',sorted(glob.glob('skills/*.md'))+['LICENSE'],lambda p:re.sub(r'^[a-z-]*skills/(.+)\.md$',r'\1/SKILL.md',p)); z('chatgpt-skills.zip',sorted(glob.glob('gpt-skills/*.md'))+['LICENSE'],lambda p:re.sub(r'^gpt-skills/(.+)\.md$',r'\1/SKILL.md',p)); z('game-toolkit.zip',sorted(glob.glob('toolkit/*'))+['LICENSE'])
+page=open('template.html',encoding='utf-8').read().replace('{{SKILLS}}',rows).replace('{{GPT}}',gpt).replace('{{PROMPTS}}',pr).replace('{{FREE}}',free).replace('{{N}}',{9:'Nine'}[n]); assert '{{' not in page
 open('index.html','w',encoding='utf-8',newline='\n').write(page); print(n,'skills',len(page))

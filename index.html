@@ -12,7 +12,7 @@
 <meta name="theme-color" content="#08090b">
 <link rel="icon" href="img/lubo.jpg">
 <style>
-:root{--bg:#08090b;--ink:#f1f0ec;--dim:#9b9ca3;--line:#24262c;--act:#ffd23f;--wrap:1040px}
+:root{--bg:#08090b;--ink:#f1f0ec;--dim:#9b9ca3;--line:#24262c;--act:#ffd23f;--cl:#ff7a33;--gp:#1fe08f;--wrap:1040px}
 *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:24px}
 body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 "Segoe UI Variable Text","Segoe UI",-apple-system,"Helvetica Neue",sans-serif;-webkit-font-smoothing:antialiased}
 .w{max-width:var(--wrap);margin:0 auto;padding:0 24px}
@@ -26,6 +26,7 @@ h1{position:relative;font-size:clamp(40px,7vw,76px);line-height:1.04;letter-spac
 .act{position:relative;display:flex;flex-wrap:wrap;gap:12px}
 .b,button{font:500 16px/1 inherit;font-family:inherit;min-height:46px;padding:0 20px;border-radius:8px;border:1px solid var(--act);background:var(--act);color:#14120a;cursor:pointer;display:inline-flex;align-items:center;text-decoration:none}
 .q{background:transparent;color:var(--ink);border-color:#4a4d56}
+.cl{background:var(--cl);border-color:var(--cl)}.gp{background:var(--gp);border-color:var(--gp)}.big{min-height:56px;padding:0 28px;font-size:18px;font-weight:600}#skills{--act:var(--cl)}#chatgpt{--act:var(--gp)}
 .b:hover,button:hover{filter:brightness(1.12)}:focus-visible{outline:2px solid var(--act);outline-offset:3px}
 section{padding:72px 0;border-top:1px solid var(--line)}
 h2{font-size:clamp(28px,4vw,42px);line-height:1.12;letter-spacing:-.025em;font-weight:500;max-width:20ch}
@@ -46,6 +47,8 @@ footer{border-top:1px solid var(--line);padding:36px 0 56px;color:var(--dim);fon
 .dl{margin-top:32px}
 @media(max-width:760px){.hero{padding:56px 0 120px}.game{grid-template-columns:1fr;gap:32px}.prompts{grid-template-columns:1fr;gap:12px}summary{grid-template-columns:1fr 20px;gap:2px 12px}.ds{grid-column:1;grid-row:2}.free li{grid-template-columns:1fr auto;gap:2px 12px}.free .ds{grid-column:1/3}section{padding:56px 0}.act .b,.act button{flex:1 1 100%;justify-content:center}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.art{display:block;width:100%;height:auto;border-radius:10px;margin:28px 0 36px}
+#chatgpt .skills{margin-top:28px}
 </style>
 </head>
 <body>
@@ -53,7 +56,7 @@ footer{border-top:1px solid var(--line);padding:36px 0 56px;color:var(--dim);fon
 <main>
 <div class="hero"><div class="w"><h1>I build AI products and share the parts that work</h1>
 <p class="lead">Skills, prompts and scripts from making a strategy game with Claude. Free to use in your own projects.</p>
-<div class="act"><a class="b" href="#skills">Get the skills</a><a class="b q" href="#game">See the game</a></div></div></div>
+<div class="act"><a class="b big cl" href="#skills">Claude skills</a><a class="b big gp" href="#chatgpt">ChatGPT skills</a><a class="b big" href="#game">Play my game</a></div></div></div>
 <section id="skills"><div class="w"><h2>Nine skills for Claude</h2><p>A skill is a text file that teaches Claude how to do one job your way. Open one, copy it, save it as SKILL.md in your skills folder.</p><h3>Make the game</h3><ul class="skills"><li><details><summary><span class="nm">browser-game-architecture</span><span class="ds">Start a browser game that opens with a double click and never loses a save.</span></summary><div class="body"><div class="act"><button data-copy="s-browser-game-architecture">Copy skill</button><button class="q" data-copy="c-browser-game-architecture">Copy install command</button></div><code class="cmd" id="c-browser-game-architecture">curl -fsSL --create-dirs -o ~/.claude/skills/browser-game-architecture/SKILL.md https://lubobuilds.github.io/skills/browser-game-architecture.md</code><pre id="s-browser-game-architecture" tabindex="0">---
 name: browser-game-architecture
 description: How to structure a small browser game with no build step, so it opens by double click, saves safely and can be tested by bots. Use when starting a game or adding a mechanic to one.
@@ -312,8 +315,102 @@ Keep a small log for each side:
 - you cannot name the model that made a clip
 - you changed the output by hand and do not say so
 </pre></div></details></li></ul>
-<div class="act dl"><a class="b" href="lubo-skills.zip" download>Download all skills</a></div></div></section>
-<section id="prompts"><div class="w"><h2>Prompts to paste today</h2><div class="prompts"><article><h3>Find what is boring in my game</h3><p id="p0">Play my game as a first-time player who has two minutes and no patience. Go turn by turn. After each turn write one line: what I decided, what changed, and whether I cared.
+<div class="act dl"><a class="b" href="lubo-skills.zip" download>Download Claude skills</a></div></div></section>
+<section id="chatgpt"><div class="w"><h2>Four skills for ChatGPT</h2><p>Paste one at the start of a chat, or install it for Codex with the command. The nine skills above use the same file format, so Codex can read them too.</p><ul class="skills"><li><details><summary><span class="nm">image-brief</span><span class="ds">From a rough idea to a clear image request.</span></summary><div class="body"><div class="act"><button data-copy="s-image-brief">Copy skill</button><button class="q" data-copy="c-image-brief">Copy install command</button></div><code class="cmd" id="c-image-brief">curl -fsSL --create-dirs -o ~/.agents/skills/image-brief/SKILL.md https://lubobuilds.github.io/gpt-skills/image-brief.md</code><pre id="s-image-brief" tabindex="0">---
+name: image-brief
+description: Turn a rough idea into a clear request for an AI image, then check the result against it. Use when someone asks for a picture, cover, banner or thumbnail and gives only a few words.
+---
+
+# Image brief
+
+## Ask only what is missing
+1. Where will it be seen? A phone feed, a banner and a poster need different pictures.
+2. What should a person understand in one second?
+3. Is there anything that must not appear?
+
+If the person already said it, do not ask again. If they are in a hurry, choose and say what you chose.
+
+## Write the request in this order
+- **Subject:** one main thing, doing something.
+- **Frame:** close or wide, camera height, where the empty space for text goes.
+- **Light:** where it comes from and what color it is.
+- **Material:** photo, clay, ink, 3D. Pick one.
+- **Palette:** two colors and one accent.
+- **Format:** exact ratio.
+
+Leave text out of the picture when you can. Add words later in an editor, where you control the spelling.
+
+## Check
+Shrink the result to the width of a thumb. If the subject is no longer clear, make it bigger and remove things. Look closely at hands, letters and repeated objects.
+Change one thing per retry, so you know what helped.
+</pre></div></details></li><li><details><summary><span class="nm">video-shot-prompt</span><span class="ds">Three clean shots from one video prompt.</span></summary><div class="body"><div class="act"><button data-copy="s-video-shot-prompt">Copy skill</button><button class="q" data-copy="c-video-shot-prompt">Copy install command</button></div><code class="cmd" id="c-video-shot-prompt">curl -fsSL --create-dirs -o ~/.agents/skills/video-shot-prompt/SKILL.md https://lubobuilds.github.io/gpt-skills/video-shot-prompt.md</code><pre id="s-video-shot-prompt" tabindex="0">---
+name: video-shot-prompt
+description: Write a prompt for an AI video generator that gives clean cuts and a steady look. Use for short clips of 5 to 10 seconds, trailers and openers.
+---
+
+# One prompt, a few clean shots
+
+## Plan
+Eight seconds hold three shots at most. Give each one a time range and one action:
+```
+Shot 1 (0-3s): what we see, one movement, how the camera moves.
+Shot 2 (3-5s): closer, the action lands.
+Shot 3 (5-8s): wider, the result.
+```
+
+## Keep the look steady
+- Start with the style, the ratio and two light colors. Say them once, for the whole clip.
+- Describe a person by clothes and silhouette. Showing them from behind hides changes in the face.
+- Name the sound: rain, a phone, a low boom.
+
+## Say what must stay out
+Text, letters, logos, flags and real people. Generated letters are often wrong, so add titles afterwards.
+
+## Save credits
+1. Read the cost before you press the button.
+2. Test the riskiest shot first.
+3. Put the exact numbers, names and titles on top with an editor or with code.
+
+Tell viewers when the footage is generated.
+</pre></div></details></li><li><details><summary><span class="nm">second-opinion</span><span class="ds">An honest review of what another AI gave you.</span></summary><div class="body"><div class="act"><button data-copy="s-second-opinion">Copy skill</button><button class="q" data-copy="c-second-opinion">Copy install command</button></div><code class="cmd" id="c-second-opinion">curl -fsSL --create-dirs -o ~/.agents/skills/second-opinion/SKILL.md https://lubobuilds.github.io/gpt-skills/second-opinion.md</code><pre id="s-second-opinion" tabindex="0">---
+name: second-opinion
+description: Review work made by another AI model or another person and find what is wrong with it, without being polite and without inventing problems. Use when someone pastes an answer, a plan or code and asks if it is right.
+---
+
+# Second opinion
+
+You did not make this, and you owe it nothing.
+
+1. **Say what it claims to do** in one sentence. If you cannot, that is the first problem.
+2. **Check the parts that would hurt most if wrong:** numbers, dates, money, deletions, security, promises.
+3. **Try to break it.** Give one realistic input or situation where it fails, and show the wrong result.
+4. **Sort what you found:**
+   - wrong, with the proof
+   - risky, with the condition
+   - a matter of taste, one line at most
+5. **Say what you did not check.** Do not write &quot;looks good&quot; about a part you skipped.
+
+If it is fine, say so and stop. Do not add small complaints to look useful.
+End with the single change that matters most.
+</pre></div></details></li><li><details><summary><span class="nm">plan-one-week</span><span class="ds">A messy list becomes one week with a result.</span></summary><div class="body"><div class="act"><button data-copy="s-plan-one-week">Copy skill</button><button class="q" data-copy="c-plan-one-week">Copy install command</button></div><code class="cmd" id="c-plan-one-week">curl -fsSL --create-dirs -o ~/.agents/skills/plan-one-week/SKILL.md https://lubobuilds.github.io/gpt-skills/plan-one-week.md</code><pre id="s-plan-one-week" tabindex="0">---
+name: plan-one-week
+description: Turn a messy list of ideas into one realistic week with a clear result. Use when someone has many tasks, little time and does not know where to start.
+---
+
+# Plan one week
+
+1. Ask for three things: the list, the hours really available, and what must be true by Sunday.
+2. Pick **one result** for the week, something another person could see or use.
+3. Cross out everything that does not help that result. Put it on a &quot;later&quot; list, so nothing is lost.
+4. Split the rest into pieces of 90 minutes or less. Each piece ends in something finished.
+5. Fill only two thirds of the hours. The rest goes to surprises.
+6. Put the piece you are most afraid of on the first day.
+
+Give back a table: day, piece, what is done at the end.
+On Wednesday, ask what slipped and cut the plan. Do not push everything to the weekend.
+</pre></div></details></li></ul>
+<div class="act dl"><a class="b" href="chatgpt-skills.zip" download>Download ChatGPT skills</a></div></div></section>
+<section id="prompts"><div class="w"><h2>Prompts to paste today</h2><img class="art" src="img/prompts.jpg" width="1600" height="800" loading="lazy" alt="A desk on the moon. Orange, green and yellow prompt cards fly out of a laptop toward the stars."><div class="prompts"><article><h3>Find what is boring in my game</h3><p id="p0">Play my game as a first-time player who has two minutes and no patience. Go turn by turn. After each turn write one line: what I decided, what changed, and whether I cared.
 
 Then list the three moments where I would have closed the tab. For each one, suggest the smallest change that fixes it. Do not add new features.</p><button class="q" data-copy="p0">Copy prompt</button></article><article><h3>Cut the steps before the fun</h3><p id="p1">List every click, form and screen between opening my project and the first interesting thing that happens.
 
