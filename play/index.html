@@ -263,7 +263,7 @@ function setLang(l){LANG=l;LI={ru:0,en:1,zh:2,es:3}[l];document.documentElement.
  MAPD.forEach((m,i)=>{const tv=[NAMES.ru[i],NAMES.en[i],NAMES.zh[i],NAMES.es[i]];if(!(m.nu in I18N))I18N[m.nu]=tv;['g','i','a','l'].forEach(c=>{const f=decl(m.nu,c);if(!(f in I18N))I18N[f]=tv})});
  const L=/\p{L}/u,keys=Object.keys(I18N).sort((a,b)=>b.length-a.length).map(k=>(L.test(k[0])?'(?<![\\p{L}\\p{N}])':'')+k.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+(L.test(k[k.length-1])?'(?![\\p{L}])':''));
  TRX=new RegExp('('+keys.join('|')+')','gu')}
-function tr(v){if(LI===undefined)return v;let r=/[А-ЯІЇЄҐа-яіїєґ]/.test(v)?v.replace(TRX,m=>I18N[m][LI]):v;if(LI>0)r=r.replace(/(\d),(\d)/g,'$1.$2');return r}
+function tr(v){if(LI===undefined)return v;let r=/[А-ЯІЇЄҐа-яіїєґ]/.test(v)?v.replace(TRX,m=>I18N[m][LI]):v;if(LI>0)r=r.replace(/(\d),(\d)/g,'$1.$2');if(LI===1)r=r.replace(/\b(of|in|In|against|with|from|for|to|by|and|vs|between) (USA|United Kingdom|Netherlands|Philippines|United Arab Emirates|Central African Republic|Dominican Republic)\b/g,'$1 the $2');return r}
 function trNode(root){if(LI===undefined)return;const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let n;while(n=w.nextNode()){const v=n.nodeValue,t=tr(v);if(t!==v)n.nodeValue=t}
  if(root.querySelectorAll)[root,...root.querySelectorAll('[placeholder],[aria-label],[title],[alt]')].forEach(e=>{if(e.getAttribute)for(const a of['placeholder','aria-label','title','alt']){const v=e.getAttribute(a);if(v){const t=tr(v);if(t!==v)e.setAttribute(a,t)}}})}
 new MutationObserver(ms=>{if(LI===undefined)return;for(const m of ms)m.addedNodes.forEach(x=>{if(x.nodeType===1)trNode(x);else if(x.nodeType===3){const t=tr(x.nodeValue);if(t!==x.nodeValue)x.nodeValue=t}})}).observe(document.body,{childList:true,subtree:true});
