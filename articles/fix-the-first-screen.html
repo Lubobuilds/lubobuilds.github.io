@@ -33,8 +33,6 @@ document.addEventListener('click',async e=>{const b=e.target.closest('[data-copy
 try{await navigator.clipboard.writeText(n.textContent);b.textContent='Copied'}catch{const r=document.createRange();r.selectNodeContents(n);const s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent='Selected, press Ctrl+C'}
 setTimeout(()=>b.textContent=t,1800)})
 
-{const m=document.querySelector('.menu'),n=document.getElementById('nav');m.onclick=()=>m.setAttribute('aria-expanded',n.classList.toggle('open'))}
-{const o=()=>{const t=location.hash&&document.getElementById(location.hash.slice(1)),d=t&&t.querySelector('details');if(d){d.open=true;t.scrollIntoView()}};o();addEventListener('hashchange',o)}
-{const d=document.getElementById('fol'),k='lubo-x-follow',done=()=>{try{return localStorage.getItem(k)}catch(e){return window.lx}},show=()=>{if(!done()&&!d.open)d.showModal()};if(d&&d.showModal){show();addEventListener('pageshow',show);d.addEventListener('cancel',e=>e.preventDefault());d.addEventListener('close',show);d.querySelector('a').onclick=()=>{window.lx=1;try{localStorage.setItem(k,'1')}catch(e){}d.close()}}}</script>
+{const m=document.querySelector('.menu'),n=document.getElementById('nav');m.onclick=()=>m.setAttribute('aria-expanded',n.classList.toggle('open'))}</script><script src="../follow.js"></script>
 </body>
 </html>
