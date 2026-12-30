@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Geopolitical Empire, a free browser strategy game | Lubo</title>
+<meta name="description" content="Run one of 57 countries, alone or with friends. Free, in the browser and on a phone.">
+<meta property="og:title" content="Geopolitical Empire, a free browser strategy game | Lubo">
+<meta property="og:description" content="Run one of 57 countries, alone or with friends. Free, in the browser and on a phone.">
+<meta property="og:image" content="https://lubobuilds.github.io/img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#08090b">
+<link rel="icon" href="img/lubo.jpg">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top"><div class="w bar"><a class="me" href="index.html"><img src="img/lubo.jpg" alt="" width="40" height="40">Lubo</a><button class="menu q" aria-expanded="false" aria-controls="nav">Menu</button><nav id="nav" aria-label="Main"><a href="shelf.html">Skill shelf</a><a href="skills.html">My picks</a><a href="articles/index.html">Articles</a><a href="courses.html">Courses</a><a href="resources.html">Resources</a><a href="game.html" aria-current="page">Game</a><a href="about.html">About</a><a href="work.html">Work with me</a></nav><a class="b fx" href="https://x.com/Lubobuilds">Follow on X</a></div></header>
+<main>
+<section id="game" class="first"><div class="w game"><video controls preload="none" playsinline poster="img/trailer.jpg" src="img/trailer.mp4"></video><div><h1 class="sm">Geopolitical Empire</h1><p>Geopolitical Empire makes you president of one of 57 countries. Each turn is a month of taxes, laws, deals and crises, and then come the elections. Play alone or share one map with up to four friends, using a six-digit code. Claude writes the code, I direct the design.</p><div class="act"><a class="b" href="play/index.html">Install on your phone</a><a class="b q" href="https://lubobuilds.itch.io/geopolitical-empire">Play on itch.io</a><a class="b q" href="https://gamejolt.com/games/geopolitical-empire/1140773">Play on Game Jolt</a><a class="b q" href="https://www.indiedb.com/games/geopolitical-empire">News on IndieDB</a></div><p class="where">Free. Plays right in your browser, on a phone or a computer.</p><div class="inst" id="install"><h3>Put it on your phone</h3>
+<p><b>iPhone</b></p><ol><li>Open the game with the yellow button, in Safari or Chrome.</li><li>Tap Share, then Add to Home Screen.</li><li>Tap Add.</li></ol>
+<p><b>Android</b></p><ol><li>Open the game with the yellow button, in Chrome.</li><li>Tap the three dots, then Add to Home screen.</li><li>Tap Install.</li></ol>
+<p>The game icon is now on your home screen. After the first launch it also works offline.</p></div></div></div></section><section id="toolkit"><div class="w"><h2>A toolkit for browser games</h2><p>Six Python scripts. They run bots through your game, sum up who won, catch text that falls off a phone screen and make the game work with no internet. The balance, QA and release skills use them.</p><div class="act dl"><a class="b" href="game-toolkit.zip" download>Download the toolkit</a><a class="b q" href="toolkit/README.md">Read the notes</a></div></div></section>
+</main>
+<footer><div class="w"><nav class="map" aria-label="All pages"><a href="index.html">Home</a><a href="shelf.html">Skill shelf</a><a href="skills.html">My picks</a><a href="articles/index.html">Articles</a><a href="courses.html">Courses</a><a href="prompts.html">Prompts</a><a href="resources.html">Resources</a><a href="game.html">Game</a><a href="about.html">About</a><a href="work.html">Work with me</a><a href="game.html#toolkit">Game toolkit</a><a href="play/index.html">Play the game</a></nav><nav class="map soc" aria-label="Lubo elsewhere"><a href="https://x.com/Lubobuilds">X</a><a href="https://www.instagram.com/lubobuilds/">Instagram</a><a href="https://www.linkedin.com/in/lybomir/">LinkedIn</a><a href="https://github.com/Lubobuilds">GitHub</a><a href="https://lubobuilds.itch.io">itch.io</a><a href="https://gamejolt.com/games/geopolitical-empire/1140773">Game Jolt</a><a href="https://www.indiedb.com/games/geopolitical-empire">IndieDB</a></nav><p>My skills, prompts and scripts are MIT licensed. The game and the articles are mine, all rights reserved. Skills by other people belong to their authors and keep their own licenses. The cinematic shots in the trailer and the still-life pictures were made with AI. This is an independent site, not affiliated with Anthropic or OpenAI.</p></div></footer>
+<script>
+document.addEventListener('click',async e=>{const b=e.target.closest('[data-copy]');if(!b)return;const n=document.getElementById(b.dataset.copy),t=b.dataset.t||(b.dataset.t=b.textContent);
+try{await navigator.clipboard.writeText(n.textContent);b.textContent='Copied'}catch{const r=document.createRange();r.selectNodeContents(n);const s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent='Selected, press Ctrl+C'}
+setTimeout(()=>b.textContent=t,1800)})
+
+{const m=document.querySelector('.menu'),n=document.getElementById('nav');m.onclick=()=>m.setAttribute('aria-expanded',n.classList.toggle('open'))}</script>
+</body>
+</html>

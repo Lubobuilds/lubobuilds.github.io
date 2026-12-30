@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>About Lubo</title>
+<meta name="description" content="I build AI products and share what works and what does not.">
+<meta property="og:title" content="About Lubo">
+<meta property="og:description" content="I build AI products and share what works and what does not.">
+<meta property="og:image" content="https://lubobuilds.github.io/img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#08090b">
+<link rel="icon" href="img/lubo.jpg">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top"><div class="w bar"><a class="me" href="index.html"><img src="img/lubo.jpg" alt="" width="40" height="40">Lubo</a><button class="menu q" aria-expanded="false" aria-controls="nav">Menu</button><nav id="nav" aria-label="Main"><a href="shelf.html">Skill shelf</a><a href="skills.html">My picks</a><a href="articles/index.html">Articles</a><a href="courses.html">Courses</a><a href="resources.html">Resources</a><a href="game.html">Game</a><a href="about.html" aria-current="page">About</a><a href="work.html">Work with me</a></nav><a class="b fx" href="https://x.com/Lubobuilds">Follow on X</a></div></header>
+<main>
+<div class="w ph about"><img src="img/lubo.jpg" alt="Lubo" width="160" height="160"><div><h1>I'm Lubo. I build AI products.</h1><p class="lead">I pick the idea, direct the design and decide what stays. Claude writes the code. This site is where I put the parts that turned out useful.</p>
+<h2>What is here</h2><p>Skills and prompts I use in my own projects, articles about how things got built, and Geopolitical Empire, a strategy game you can play in the browser.</p>
+<h2>How I choose</h2><p>I only call a skill mine if I wrote it with Claude for my own work. Everything else links to its author. Prices and limits in articles carry the date I checked them.</p>
+<h2>Find me</h2><div class="act"><a class="b" href="https://x.com/Lubobuilds">X</a><a class="b q" href="https://www.instagram.com/lubobuilds/">Instagram</a><a class="b q" href="https://www.linkedin.com/in/lybomir/">LinkedIn</a><a class="b q" href="https://github.com/Lubobuilds">GitHub</a><a class="b q" href="https://lubobuilds.itch.io">itch.io</a></div></div></div>
+</main>
+<footer><div class="w"><nav class="map" aria-label="All pages"><a href="index.html">Home</a><a href="shelf.html">Skill shelf</a><a href="skills.html">My picks</a><a href="articles/index.html">Articles</a><a href="courses.html">Courses</a><a href="prompts.html">Prompts</a><a href="resources.html">Resources</a><a href="game.html">Game</a><a href="about.html">About</a><a href="work.html">Work with me</a><a href="game.html#toolkit">Game toolkit</a><a href="play/index.html">Play the game</a></nav><nav class="map soc" aria-label="Lubo elsewhere"><a href="https://x.com/Lubobuilds">X</a><a href="https://www.instagram.com/lubobuilds/">Instagram</a><a href="https://www.linkedin.com/in/lybomir/">LinkedIn</a><a href="https://github.com/Lubobuilds">GitHub</a><a href="https://lubobuilds.itch.io">itch.io</a><a href="https://gamejolt.com/games/geopolitical-empire/1140773">Game Jolt</a><a href="https://www.indiedb.com/games/geopolitical-empire">IndieDB</a></nav><p>My skills, prompts and scripts are MIT licensed. The game and the articles are mine, all rights reserved. Skills by other people belong to their authors and keep their own licenses. The cinematic shots in the trailer and the still-life pictures were made with AI. This is an independent site, not affiliated with Anthropic or OpenAI.</p></div></footer>
+<script>
+document.addEventListener('click',async e=>{const b=e.target.closest('[data-copy]');if(!b)return;const n=document.getElementById(b.dataset.copy),t=b.dataset.t||(b.dataset.t=b.textContent);
+try{await navigator.clipboard.writeText(n.textContent);b.textContent='Copied'}catch{const r=document.createRange();r.selectNodeContents(n);const s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent='Selected, press Ctrl+C'}
+setTimeout(()=>b.textContent=t,1800)})
+
+{const m=document.querySelector('.menu'),n=document.getElementById('nav');m.onclick=()=>m.setAttribute('aria-expanded',n.classList.toggle('open'))}</script>
+</body>
+</html>
