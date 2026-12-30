@@ -96,3 +96,10 @@ html{scroll-padding-top:92px}
 
 .read .hk li{margin-bottom:18px}
 @media(max-width:700px){.tb table{min-width:0;width:100%;table-layout:auto}.tb th,.tb td{white-space:normal;overflow-wrap:normal;word-break:normal;padding-right:10px;min-width:0;font-size:15px}}
+/* follow window */
+#fol{border:1px solid var(--line);border-radius:16px;background:#101216;color:var(--ink);padding:36px 28px 28px;width:min(420px,calc(100vw - 32px));text-align:center;margin:auto}
+#fol[open]{display:block}#fol::backdrop{background:#000c}
+#fol img{width:88px;height:88px;border-radius:50%}
+#fol h2{font-size:28px;line-height:1.15;margin:16px 0 10px;max-width:none}#fol p{color:var(--dim);margin:0 0 22px}
+#fol .b{width:100%;justify-content:center;min-height:54px;font-size:18px}
+#fol .cl{position:absolute;top:10px;right:10px;width:44px;min-height:44px;padding:0;justify-content:center;background:none;border:0;color:var(--dim);font-size:28px}
