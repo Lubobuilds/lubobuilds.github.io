@@ -744,11 +744,9 @@ try{await navigator.clipboard.writeText(n.textContent);b.textContent='Copied'}ca
 setTimeout(()=>b.textContent=t,1800)})
 
 {const m=document.querySelector('.menu'),n=document.getElementById('nav');m.onclick=()=>m.setAttribute('aria-expanded',n.classList.toggle('open'))}
-{const o=()=>{const t=location.hash&&document.getElementById(location.hash.slice(1)),d=t&&t.querySelector('details');if(d){d.open=true;t.scrollIntoView()}};o();addEventListener('hashchange',o)}
-{const d=document.getElementById('fol'),k='lubo-x-follow',done=()=>{try{return localStorage.getItem(k)}catch(e){return window.lx}},show=()=>{if(!done()&&!d.open)d.showModal()};if(d&&d.showModal){show();addEventListener('pageshow',show);d.addEventListener('cancel',e=>e.preventDefault());d.addEventListener('close',show);d.querySelector('a').onclick=()=>{window.lx=1;try{localStorage.setItem(k,'1')}catch(e){}d.close()}}}
 const q=document.getElementById('q'),G=[...document.querySelectorAll('.grp')];
 function f(){const w=q.value.toLowerCase().trim().split(/\s+/).filter(Boolean);let n=0;for(const g of G){let c=0;for(const l of g.querySelectorAll('li[data-s]')){const y=w.every(x=>l.dataset.s.includes(x));l.hidden=!y;c+=y}g.hidden=!c;document.querySelector('.side a[href="#'+g.id+'"]').hidden=!c;n+=c}
 document.getElementById('none').hidden=n>0;document.getElementById('cnt').textContent=w.length?n+(n==1?' skill':' skills')+' found':''}
-q.oninput=f;const u=new URLSearchParams(location.search).get('q');if(u){q.value=u;f()}</script>
+q.oninput=f;const u=new URLSearchParams(location.search).get('q');if(u){q.value=u;f()}</script><script src="follow.js"></script>
 </body>
 </html>

@@ -29,14 +29,12 @@ try{await navigator.clipboard.writeText(n.textContent);b.textContent='Copied'}ca
 setTimeout(()=>b.textContent=t,1800)})
 
 {const m=document.querySelector('.menu'),n=document.getElementById('nav');m.onclick=()=>m.setAttribute('aria-expanded',n.classList.toggle('open'))}
-{const o=()=>{const t=location.hash&&document.getElementById(location.hash.slice(1)),d=t&&t.querySelector('details');if(d){d.open=true;t.scrollIntoView()}};o();addEventListener('hashchange',o)}
-{const d=document.getElementById('fol'),k='lubo-x-follow',done=()=>{try{return localStorage.getItem(k)}catch(e){return window.lx}},show=()=>{if(!done()&&!d.open)d.showModal()};if(d&&d.showModal){show();addEventListener('pageshow',show);d.addEventListener('cancel',e=>e.preventDefault());d.addEventListener('close',show);d.querySelector('a').onclick=()=>{window.lx=1;try{localStorage.setItem(k,'1')}catch(e){}d.close()}}}
 {const D=window.IX;if(!D)document.getElementById('cnt').textContent='The list did not load. Refresh the page.';else{const q=document.getElementById('q'),o=document.getElementById('out'),c=document.getElementById('cnt'),m=document.getElementById('more'),S=[...document.querySelectorAll('.sp')],sl=t=>t.toLowerCase().replace(/[^a-z0-9]+/g,'-');let job=-1,lim=100;
 const draw=()=>{const w=q.value.toLowerCase().trim().split(/\s+/).filter(Boolean),L=D.skills.filter(s=>(job<0||s[3]==job)&&w.every(x=>(s[0]+' '+D.repos[s[1]]).toLowerCase().includes(x)));
 o.replaceChildren(...L.slice(0,lim).map(s=>{const l=document.createElement('li'),a=document.createElement('a'),b=document.createElement('span');a.href='https://github.com/'+D.repos[s[1]]+'/tree/'+s[2];a.textContent=s[0];b.textContent=D.repos[s[1]].split('/')[0];l.append(a,b);return l}));
 c.textContent=L.length?L.length.toLocaleString('en')+(L.length==1?' skill':' skills')+(job<0?'':' in '+D.jobs[job]):'Nothing matches. Try a shorter word.';m.hidden=L.length<=lim;S.forEach((s,i)=>i==job?s.setAttribute('aria-current','true'):s.removeAttribute('aria-current'))};
 const hash=()=>{job=D.jobs.findIndex(j=>sl(j)==location.hash.slice(1));lim=100;draw()};
 S.forEach((s,i)=>s.onclick=e=>{e.preventDefault();history.replaceState(null,'',job==i?location.pathname:s.getAttribute('href').replace(/^.*#/,'#'));hash()});
-q.oninput=()=>{if(job>=0){job=-1;history.replaceState(null,'',location.pathname)}lim=100;draw()};m.onclick=()=>{lim+=100;draw()};onhashchange=hash;q.value=new URLSearchParams(location.search).get('q')||'';hash();if(q.value)q.scrollIntoView({block:'center'})}}</script>
+q.oninput=()=>{if(job>=0){job=-1;history.replaceState(null,'',location.pathname)}lim=100;draw()};m.onclick=()=>{lim+=100;draw()};onhashchange=hash;q.value=new URLSearchParams(location.search).get('q')||'';hash();if(q.value)q.scrollIntoView({block:'center'})}}</script><script src="follow.js"></script>
 </body>
 </html>
