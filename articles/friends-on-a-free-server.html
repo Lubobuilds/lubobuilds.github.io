@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How five people play my browser game on a free server | Lubo</title>
+<meta name="description" content="My strategy game was single player. Now two to five friends share one map, and the server costs nothing.">
+<meta property="og:title" content="How five people play my browser game on a free server | Lubo">
+<meta property="og:description" content="My strategy game was single player. Now two to five friends share one map, and the server costs nothing.">
+<meta property="og:image" content="https://lubobuilds.github.io/img/a/friends-on-a-free-server.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#08090b">
+<link rel="icon" href="../img/lubo.jpg">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="top"><div class="w bar"><a class="me" href="../index.html"><img src="../img/lubo.jpg" alt="" width="40" height="40">Lubo</a><button class="menu q" aria-expanded="false" aria-controls="nav">Menu</button><nav id="nav" aria-label="Main"><a href="../shelf.html">Skill shelf</a><a href="../skills.html">My picks</a><a href="../articles/index.html" aria-current="page">Articles</a><a href="../courses.html">Courses</a><a href="../resources.html">Resources</a><a href="../game.html">Game</a><a href="../about.html">About</a><a href="../work.html">Work with me</a></nav><a class="b fx" href="https://x.com/Lubobuilds">Follow on X</a></div></header>
+<main>
+<article class="w read"><p class="by">Build log, 30 December 2026</p><h1>How five people play my browser game on a free server</h1><p class="lead">My strategy game was single player. Now two to five friends share one map, and the server costs nothing.</p><img class="art" src="../img/a/friends-on-a-free-server.jpg" width="768" height="512" alt="Five paper lanterns joined by one string.">
+<p>Geopolitical Empire is a web page. You pick a country, set taxes, sign deals and try to survive until the election. It started as a game for one person. This week I wanted friends on the same map.</p>
+<h2>What the server does</h2>
+<p>Very little, and that is why it can be free. Each player's browser runs the game. The server keeps a room open, passes everyone's moves around and waits until the month is over for all players.</p>
+<ul><li>One player creates a room and gets a six-digit code.</li><li>Friends type the code and pick their own countries.</li><li>When everybody ends the month, the map moves on.</li></ul>
+<p>No accounts, no passwords, no friend lists.</p>
+<h2>Where it runs</h2>
+<p>I chose the free plan at Render because our small Python server worked there almost unchanged. The limits I found in December 2026:</p>
+<ul><li>After 15 minutes without players the server falls asleep. Waking it takes up to a minute.</li><li>The plan includes 5 GB of traffic a month.</li><li>Rooms live in memory, so a restart ends the match.</li></ul>
+<p>The first limit matters most. A friend taps "Create a game", nothing happens, the friend leaves. So the game now says it is connecting and keeps trying for up to 90 seconds.</p>
+<h2>The bug that only appears with several players</h2>
+<p>We opened three windows and let a script click the same buttons a person would. The match ran fine until month 24. Then one player lost the election, and everyone else waited for them. Forever.</p>
+<p>The game was still expecting a move from someone who had already lost. Now that player leaves the match and the rest keep going. In the next test one country played on to month 50 alone.</p>
+<h2>What I would copy into another project</h2>
+<ol><li>Start with a code. Profiles can wait until somebody asks for them.</li><li>Tell people when the server is waking up.</li><li>Test with several windows and real clicks. My single player tests never saw that bug.</li><li>Check what happens to everyone else when one person leaves, loses or closes the tab.</li></ol>
+<p>I direct the design, Claude writes the code. The <a href="https://github.com/Lubobuilds/geopolitical-empire-online">server code is on GitHub</a> if you want to look inside.</p>
+<p><a class="b" href="../play/index.html">Play the game</a></p><p class="nx">Next: <a href="publish-a-browser-game.html">Four free places to publish a browser game</a></p></article>
+</main>
+<footer><div class="w"><nav class="map" aria-label="All pages"><a href="../index.html">Home</a><a href="../shelf.html">Skill shelf</a><a href="../skills.html">My picks</a><a href="../articles/index.html">Articles</a><a href="../courses.html">Courses</a><a href="../prompts.html">Prompts</a><a href="../resources.html">Resources</a><a href="../game.html">Game</a><a href="../about.html">About</a><a href="../work.html">Work with me</a><a href="../game.html#toolkit">Game toolkit</a><a href="../play/index.html">Play the game</a></nav><nav class="map soc" aria-label="Lubo elsewhere"><a href="https://x.com/Lubobuilds">X</a><a href="https://www.instagram.com/lubobuilds/">Instagram</a><a href="https://www.linkedin.com/in/lybomir/">LinkedIn</a><a href="https://github.com/Lubobuilds">GitHub</a><a href="https://lubobuilds.itch.io">itch.io</a><a href="https://gamejolt.com/games/geopolitical-empire/1140773">Game Jolt</a><a href="https://www.indiedb.com/games/geopolitical-empire">IndieDB</a></nav><p>My skills, prompts and scripts are MIT licensed. The game and the articles are mine, all rights reserved. Skills by other people belong to their authors and keep their own licenses. The cinematic shots in the trailer and the still-life pictures were made with AI. This is an independent site, not affiliated with Anthropic or OpenAI.</p></div></footer>
+<script>
+document.addEventListener('click',async e=>{const b=e.target.closest('[data-copy]');if(!b)return;const n=document.getElementById(b.dataset.copy),t=b.dataset.t||(b.dataset.t=b.textContent);
+try{await navigator.clipboard.writeText(n.textContent);b.textContent='Copied'}catch{const r=document.createRange();r.selectNodeContents(n);const s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent='Selected, press Ctrl+C'}
+setTimeout(()=>b.textContent=t,1800)})
+
+{const m=document.querySelector('.menu'),n=document.getElementById('nav');m.onclick=()=>m.setAttribute('aria-expanded',n.classList.toggle('open'))}</script>
+</body>
+</html>

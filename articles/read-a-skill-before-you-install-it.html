@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Read a skill before you install it | Lubo</title>
+<meta name="description" content="A skill can carry scripts and orders you never see. Five minutes of reading is worth it, and here is what to look for.">
+<meta property="og:title" content="Read a skill before you install it | Lubo">
+<meta property="og:description" content="A skill can carry scripts and orders you never see. Five minutes of reading is worth it, and here is what to look for.">
+<meta property="og:image" content="https://lubobuilds.github.io/img/a/read-a-skill-before-you-install-it.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#08090b">
+<link rel="icon" href="../img/lubo.jpg">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="top"><div class="w bar"><a class="me" href="../index.html"><img src="../img/lubo.jpg" alt="" width="40" height="40">Lubo</a><button class="menu q" aria-expanded="false" aria-controls="nav">Menu</button><nav id="nav" aria-label="Main"><a href="../shelf.html">Skill shelf</a><a href="../skills.html">My picks</a><a href="../articles/index.html" aria-current="page">Articles</a><a href="../courses.html">Courses</a><a href="../resources.html">Resources</a><a href="../game.html">Game</a><a href="../about.html">About</a><a href="../work.html">Work with me</a></nav><a class="b fx" href="https://x.com/Lubobuilds">Follow on X</a></div></header>
+<main>
+<article class="w read"><p class="by">Guide, 30 December 2026</p><h1>Read a skill before you install it</h1><p class="lead">A skill can carry scripts and orders you never see. Five minutes of reading is worth it, and here is what to look for.</p><img class="art" src="../img/a/read-a-skill-before-you-install-it.jpg" width="768" height="512" alt="A magnifying glass over a sealed letter.">
+<p>A skill looks harmless because it is a text file. But an agent follows that text with your permissions, and the folder can hold scripts too.</p>
+<h2>How common is the problem?</h2>
+<p>One research team <a href="https://arxiv.org/abs/2602.06547">checked 98,380 skills</a> from two registries and confirmed 157 as malicious. The registries removed all of them. Another team <a href="https://arxiv.org/abs/2601.10338">scanned 31,132 skills</a> and found at least one weakness in 26.1 percent.</p>
+<p>So most skills are not attacks. Many are careless, and a few are dangerous. The name will not tell you which one you have.</p>
+<h2>What I look for</h2>
+<ol><li><b>Every file in the folder.</b> The scripts matter more than the main text.</li><li><b>A mismatch.</b> Why would a writing skill need the network? Why would a color skill read your keys?</li><li><b>Hidden code.</b> Long strings nobody can read, or a download that runs at once.</li><li><b>Orders about you.</b> Anything like "do not tell the user" ends it for me.</li><li><b>The owner.</b> Who wrote it, when it last changed, and whether other people use it.</li></ol>
+<h2>Lower the damage</h2>
+<ul><li>Try it in an empty folder first.</li><li>Keep permission prompts on.</li><li>Install the version you read. Read it again after an update.</li><li>If you only need the idea, write your own short version.</li></ul><p class="nx">Next: <a href="first-claude-skill.html">Write your first Claude skill</a></p></article>
+</main>
+<footer><div class="w"><nav class="map" aria-label="All pages"><a href="../index.html">Home</a><a href="../shelf.html">Skill shelf</a><a href="../skills.html">My picks</a><a href="../articles/index.html">Articles</a><a href="../courses.html">Courses</a><a href="../prompts.html">Prompts</a><a href="../resources.html">Resources</a><a href="../game.html">Game</a><a href="../about.html">About</a><a href="../work.html">Work with me</a><a href="../game.html#toolkit">Game toolkit</a><a href="../play/index.html">Play the game</a></nav><nav class="map soc" aria-label="Lubo elsewhere"><a href="https://x.com/Lubobuilds">X</a><a href="https://www.instagram.com/lubobuilds/">Instagram</a><a href="https://www.linkedin.com/in/lybomir/">LinkedIn</a><a href="https://github.com/Lubobuilds">GitHub</a><a href="https://lubobuilds.itch.io">itch.io</a><a href="https://gamejolt.com/games/geopolitical-empire/1140773">Game Jolt</a><a href="https://www.indiedb.com/games/geopolitical-empire">IndieDB</a></nav><p>My skills, prompts and scripts are MIT licensed. The game and the articles are mine, all rights reserved. Skills by other people belong to their authors and keep their own licenses. The cinematic shots in the trailer and the still-life pictures were made with AI. This is an independent site, not affiliated with Anthropic or OpenAI.</p></div></footer>
+<script>
+document.addEventListener('click',async e=>{const b=e.target.closest('[data-copy]');if(!b)return;const n=document.getElementById(b.dataset.copy),t=b.dataset.t||(b.dataset.t=b.textContent);
+try{await navigator.clipboard.writeText(n.textContent);b.textContent='Copied'}catch{const r=document.createRange();r.selectNodeContents(n);const s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent='Selected, press Ctrl+C'}
+setTimeout(()=>b.textContent=t,1800)})
+
+{const m=document.querySelector('.menu'),n=document.getElementById('nav');m.onclick=()=>m.setAttribute('aria-expanded',n.classList.toggle('open'))}</script>
+</body>
+</html>

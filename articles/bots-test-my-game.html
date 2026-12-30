@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Let bots play your game before people do | Lubo</title>
+<meta name="description" content="Three kinds of bot players tell you if a game is unfair, dull or broken. None of them needs to be smart.">
+<meta property="og:title" content="Let bots play your game before people do | Lubo">
+<meta property="og:description" content="Three kinds of bot players tell you if a game is unfair, dull or broken. None of them needs to be smart.">
+<meta property="og:image" content="https://lubobuilds.github.io/img/a/bots-test-my-game.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#08090b">
+<link rel="icon" href="../img/lubo.jpg">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="top"><div class="w bar"><a class="me" href="../index.html"><img src="../img/lubo.jpg" alt="" width="40" height="40">Lubo</a><button class="menu q" aria-expanded="false" aria-controls="nav">Menu</button><nav id="nav" aria-label="Main"><a href="../shelf.html">Skill shelf</a><a href="../skills.html">My picks</a><a href="../articles/index.html" aria-current="page">Articles</a><a href="../courses.html">Courses</a><a href="../resources.html">Resources</a><a href="../game.html">Game</a><a href="../about.html">About</a><a href="../work.html">Work with me</a></nav><a class="b fx" href="https://x.com/Lubobuilds">Follow on X</a></div></header>
+<main>
+<article class="w read"><p class="by">Guide, 30 December 2026</p><h1>Let bots play your game before people do</h1><p class="lead">Three kinds of bot players tell you if a game is unfair, dull or broken. None of them needs to be smart.</p><img class="art" src="../img/a/bots-test-my-game.jpg" width="768" height="512" alt="Four wooden robots around a small board game.">
+<p>Balance is hard to feel when you made the game. You know which button is right, so everything seems fair. Bots do not know, and they never get bored.</p>
+<h2>You need three players</h2>
+<div class="tb"><table><thead><tr><th>Bot</th><th>What it does</th><th>What it tells you</th></tr></thead><tbody>
+<tr><td>Smart</td><td>Takes the advised option</td><td>Can a careful person win?</td></tr>
+<tr><td>Passive</td><td>Always takes the first option</td><td>Do decisions matter at all?</td></tr>
+<tr><td>Random</td><td>Clicks anything</td><td>What crashes?</td></tr></tbody></table></div>
+<h2>The numbers I aim for</h2>
+<p>For a strategy game I want the smart bot to win 70 to 90 percent of matches. The passive one should win 10 to 35 percent. If doing nothing wins half the time, the game is playing itself.</p>
+<p>These are starting points. A puzzle game or a horror game needs other targets.</p>
+<h2>How to set it up</h2>
+<ol><li>Make a test copy of the game with a small hook, so a script can read the state and choose an option. Players never get this copy.</li><li>Let each bot play every mode many times.</li><li>Save the ending, the turn it happened and the main number for every turn.</li><li>Change one rule. Run it all again. Compare.</li></ol>
+<h2>What bots cannot tell you</h2>
+<p>A bot will happily play a boring game forever. It does not misread a button, and it does not leave because the first screen is ugly. You still need a person who has never seen the game.</p><p class="nx">Next: <a href="fix-the-first-screen.html">Fix the first screen before you add features</a></p></article>
+</main>
+<footer><div class="w"><nav class="map" aria-label="All pages"><a href="../index.html">Home</a><a href="../shelf.html">Skill shelf</a><a href="../skills.html">My picks</a><a href="../articles/index.html">Articles</a><a href="../courses.html">Courses</a><a href="../prompts.html">Prompts</a><a href="../resources.html">Resources</a><a href="../game.html">Game</a><a href="../about.html">About</a><a href="../work.html">Work with me</a><a href="../game.html#toolkit">Game toolkit</a><a href="../play/index.html">Play the game</a></nav><nav class="map soc" aria-label="Lubo elsewhere"><a href="https://x.com/Lubobuilds">X</a><a href="https://www.instagram.com/lubobuilds/">Instagram</a><a href="https://www.linkedin.com/in/lybomir/">LinkedIn</a><a href="https://github.com/Lubobuilds">GitHub</a><a href="https://lubobuilds.itch.io">itch.io</a><a href="https://gamejolt.com/games/geopolitical-empire/1140773">Game Jolt</a><a href="https://www.indiedb.com/games/geopolitical-empire">IndieDB</a></nav><p>My skills, prompts and scripts are MIT licensed. The game and the articles are mine, all rights reserved. Skills by other people belong to their authors and keep their own licenses. The cinematic shots in the trailer and the still-life pictures were made with AI. This is an independent site, not affiliated with Anthropic or OpenAI.</p></div></footer>
+<script>
+document.addEventListener('click',async e=>{const b=e.target.closest('[data-copy]');if(!b)return;const n=document.getElementById(b.dataset.copy),t=b.dataset.t||(b.dataset.t=b.textContent);
+try{await navigator.clipboard.writeText(n.textContent);b.textContent='Copied'}catch{const r=document.createRange();r.selectNodeContents(n);const s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent='Selected, press Ctrl+C'}
+setTimeout(()=>b.textContent=t,1800)})
+
+{const m=document.querySelector('.menu'),n=document.getElementById('nav');m.onclick=()=>m.setAttribute('aria-expanded',n.classList.toggle('open'))}</script>
+</body>
+</html>
