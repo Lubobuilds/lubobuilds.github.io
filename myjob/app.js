@@ -1,7 +1,7 @@
 import {init,play,duel,home} from './scene.js';
 // GATE: 'both' = post link, then follow. 'follow' = follow only. '0' = open.
 // POST: id of Lubo's X post about this site. When set, people can reply there with their number.
-const POST=(/^(localhost|127\.)/.test(location.hostname)&&new URLSearchParams(location.search).get('post'))||'',GATE='both',ME='Lubobuilds',URL_='https://lubobuilds.github.io/myjob/';
+const POST=(/^(localhost|127\.)/.test(location.hostname)&&new URLSearchParams(location.search).get('post'))||'2139089916021911657',GATE='both',ME='Lubobuilds',URL_='https://lubobuilds.github.io/myjob/';
 const $=s=>document.querySelector(s),el=(t,x,c)=>{const e=document.createElement(t);if(x!=null)e.textContent=x;if(c)e.className=c;return e};
 const local=/^(localhost|127\.|$)/.test(location.hostname),gateMode=local&&new URLSearchParams(location.search).get('gate')||GATE;
 let J=[],cur=null,nm='',bs=null,step=0,timer;
