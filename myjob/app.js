@@ -1,7 +1,7 @@
 import {init,play,duel,home} from './scene.js';
 // GATE: 'both' = post link, then follow. 'follow' = follow only. '0' = open.
 // POST: id of Lubo's X post about this site. When set, people can reply there with their number.
-const POST=(/^(localhost|127\.)/.test(location.hostname)&&new URLSearchParams(location.search).get('post'))||'2139089916021911657',GATE='both',ME='Lubobuilds',URL_='https://lubobuilds.github.io/myjob/';
+const POST=(/^(localhost|127\.)/.test(location.hostname)&&new URLSearchParams(location.search).get('post'))||'2139089916021911657',GATE='follow',ME='Lubobuilds',URL_='https://lubobuilds.github.io/myjob/';
 const $=s=>document.querySelector(s),el=(t,x,c)=>{const e=document.createElement(t);if(x!=null)e.textContent=x;if(c)e.className=c;return e};
 const local=/^(localhost|127\.|$)/.test(location.hostname),gateMode=local&&new URLSearchParams(location.search).get('gate')||GATE;
 let J=[],cur=null,nm='',bs=null,step=0,timer;
@@ -19,7 +19,7 @@ function link(then){const f=el('form'),i=el('input'),b=el('button','Show it','b 
 function follow(then,back){const a=el('a','Follow @'+ME,'b k'),r=el('div',null,'row2'),note=el('p',back?'Welcome back. Followed already? Your number is one tap away.':'Your number opens when you come back to this page.','sm');a.href='https://x.com/intent/follow?screen_name='+ME;a.target='_blank';a.rel='noopener';r.append(a);let done=0;
  const ready=()=>{if(done)return;done=1;removeEventListener('focus',ret);document.removeEventListener('visibilitychange',ret);const b=el('button','I followed, show my number','b');b.onclick=()=>{put(K);drop(KP);dlg.close();lists();then()};r.append(b);note.textContent='Done? Open your number.'},ret=()=>{if(document.visibilityState=='visible')setTimeout(ready,400)};
  a.onclick=e=>{put(KP,cur?cur[0]:'1');if(!matchMedia('(pointer:coarse)').matches){const w=window.open(a.href,'followlubo','popup,width=600,height=720');if(w){e.preventDefault();try{w.opener=null}catch(x){}}}setTimeout(()=>{addEventListener('focus',ret);document.addEventListener('visibilitychange',ret)},300);setTimeout(ready,7000)};
- open_(el('p','Step 2 of 2','stp'),el('h2','One follow and you see it'),el('p','Your number for '+(cur?cur[1]:'this job')+' is ready. I build AI products and post what works. Follow @'+ME+' on X, then return to this tab.'),r,note);if(back)ready()}
+ open_(...(gateMode=='both'?[el('p','Step 2 of 2','stp')]:[]),el('h2','One follow and you see it'),el('p','Your number for '+(cur?cur[1]:'this job')+' is ready. I build AI products and post what works. Follow @'+ME+' on X, then return to this tab.'),r,note);if(back)ready()}
 function count(n,to){clearInterval(timer);const t=performance.now();timer=setInterval(()=>{const k=Math.min(1,(performance.now()-t)/(600+to*28));n.textContent=Math.round(to*k)+'%';if(k==1)clearInterval(timer)},40)}
 function need(){if(cur)return gate(show);open_(el('h2','Check your job first'),el('p','Type your job and get your number. The full lists open with it.'))}
 const lockBox=(h,t)=>{const d=el('div',null,'lock'),b=el('button','Check my job','b k');b.onclick=need;d.append(el('h3',h),el('p',t),b);return d};
