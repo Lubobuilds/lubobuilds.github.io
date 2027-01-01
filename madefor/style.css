@@ -27,3 +27,4 @@ dialog input,dialog textarea{width:100%;border:2px solid var(--ink);border-radiu
 @media(max-width:760px),(max-aspect-ratio:1/1){#top{padding:16px 18px 14px;grid-template-columns:1fr}#top h1{font-size:clamp(25px,7.6vw,46px)}#dots{grid-row:3;grid-column:1;margin-top:8px}#two{grid-template-columns:1fr;grid-template-rows:1fr 1fr}.t img{inset:6px 0 46px;height:calc(100% - 52px)}.t span{bottom:13px;font-size:25px}
 #out{padding:0 18px 20px}.hero{padding:34px 18px 28px}.fx{grid-template-columns:1fr 1fr;padding:30px 0;gap:22px}.fx div:last-child{grid-column:1/-1}.sp{grid-template-columns:1fr;gap:30px}.row .b{flex:1 1 auto;text-align:center}footer{padding:10px 18px 40px}.hero .big{font-size:clamp(44px,14vw,92px)}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+.stp{font-weight:700;font-size:15px;color:#b64e00;margin:0 0 4px!important}#db form .sm{min-height:1.5em;margin-top:10px!important}
