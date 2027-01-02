@@ -1,5 +1,5 @@
 // Reflex duel. O: [name, strikes in ms, line after you win, line after you lose]. POST = number of our post on X.
-const STEPS=2,POST='',ME='GameVexia',URL_='https://lubobuilds.github.io/reflex/',$=s=>document.querySelector(s),el=(t,x,c)=>{const e=document.createElement(t);if(x!=null)e.textContent=x;if(c)e.className=c;return e};
+const STEPS=2,POST='2139228997682896920',ME='GameVexia',URL_='https://lubobuilds.github.io/reflex/',$=s=>document.querySelector(s),el=(t,x,c)=>{const e=document.createElement(t);if(x!=null)e.textContent=x;if(c)e.className=c;return e};
 const local=/^(localhost|127\.)/.test(location.hostname),P=new URLSearchParams(location.search),open0=local&&P.get('gate')=='0',vs=Math.round(+P.get('vs'))||0,VS=vs>=16&&vs<=99?vs:0;
 const K='vexia-x-follow',K2='vexia-reflex-link',KS='vexia-reflex-run',KP='vexia-reflex-pending',mem={},get=k=>{try{return localStorage.getItem(k)||mem[k]}catch(e){return mem[k]}},put=(k,v)=>{mem[k]=v;try{localStorage.setItem(k,v)}catch(e){}},drop=k=>{delete mem[k];try{localStorage.removeItem(k)}catch(e){}};
 const dlg=$('#d'),open_=(...n)=>{$('#db').replaceChildren(...n);if(!dlg.open)dlg.showModal()};$('#dx').onclick=()=>dlg.close();
