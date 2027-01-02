@@ -1,6 +1,6 @@
 import{D}from'./data.js';import{A,R}from'./more.js';
 // STEPS: 2 = follow, then the post link. 1 = follow only. POST = number of our post on X.
-const STEPS=2,POST='2139163711822868767',ME='Lubobuilds',URL_='https://lubobuilds.github.io/madefor/',$=s=>document.querySelector(s),el=(t,x,c)=>{const e=document.createElement(t);if(x!=null)e.textContent=x;if(c)e.className=c;return e};
+const STEPS=1,POST='2139163711822868767',ME='Lubobuilds',URL_='https://lubobuilds.github.io/madefor/',$=s=>document.querySelector(s),el=(t,x,c)=>{const e=document.createElement(t);if(x!=null)e.textContent=x;if(c)e.className=c;return e};
 const local=/^(localhost|127\.)/.test(location.hostname),open0=local&&new URLSearchParams(location.search).get('gate')=='0';
 // [picture, caption, tile colour, dark?, what the choice says]
 const Q=[['Which one pulls you in?',['story','A good story'],['cube','A hard puzzle']],['Where do you work best?',['team','With people'],['solo','On my own']],['What would you rather fix?',['mugs','A friend\'s bad day'],['wrench','A broken machine']],['Which one feels better?',['plan','A clear plan'],['blank','A blank canvas']],['Which one is you?',['loud','I talk people into it'],['bug','I spot the mistake']]];
